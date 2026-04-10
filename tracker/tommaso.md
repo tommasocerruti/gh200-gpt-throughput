@@ -1,5 +1,5 @@
 ## Week 0
-
+Wrote the [initial proposal](./week0/challenge2-proposal.pdf) to be submitted.
 
 ## Week 1
 
