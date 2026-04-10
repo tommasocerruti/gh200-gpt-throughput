@@ -1,23 +1,16 @@
 # LSAI 2026 Gipfelsturm Project
 
-This repository is our private working copy of the [official course repository](https://github.com/swiss-ai/lsaie-ss26-gipfelsturm)
+This repository is our private workspace around the [official course repository](https://github.com/swiss-ai/lsaie-ss26-gipfelsturm).
 
-The original course repository contents are stored under [`gipfelsturm/`](./gipfelsturm).
+The original course repository is stored under [`gipfelsturm/`](./gipfelsturm) as a Git subtree.
 
-Important: [`gipfelsturm/`](./gipfelsturm) is currently just a folder inside this repository, not a separate Git repository. Running `git` from inside that folder still operates on the outer repository.
-
-Because of that, the following commands do **not** update only `gipfelsturm/`:
+To pull course updates, run this from the repository root:
 
 ```bash
-git fetch upstream
-git merge upstream/main
+git subtree pull --prefix=gipfelsturm upstream main --squash
+git submodule update --init --recursive
 ```
 
-They merge the professor repository into the root of this repository, which is not the layout we want.
-
-To bring in course updates safely, use one of these approaches instead:
-
-1. Keep a separate clone of the official repository and manually copy or cherry-pick the changes you want into [`gipfelsturm/`](./gipfelsturm).
-2. Convert [`gipfelsturm/`](./gipfelsturm) into a proper `git subtree` or submodule setup, then pull updates through that mechanism.
+Do not run `git merge upstream/main` for this purpose: that would merge the professor repository into the root of this repository instead of updating only [`gipfelsturm/`](./gipfelsturm).
 
 Work progress is stored under [`tracker/`](./tracker).

@@ -1,0 +1,3 @@
+[submodule "gipfelsturm/Megatron-LM"]
+	path = gipfelsturm/Megatron-LM
+	url = https://github.com/NVIDIA/Megatron-LM.git
