@@ -11,6 +11,4 @@ git subtree pull --prefix=gipfelsturm upstream main --squash
 git submodule update --init --recursive
 ```
 
-Do not run `git merge upstream/main` for this purpose: that would merge the professor repository into the root of this repository instead of updating only [`gipfelsturm/`](./gipfelsturm).
-
 Work progress is stored under [`tracker/`](./tracker).
