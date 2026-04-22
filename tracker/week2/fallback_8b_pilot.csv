@@ -1,0 +1,3 @@
+run_id,model_preset,seq_len,micro_batch_size,global_batch_size,attention_backend,tensor_model_parallel_size,pipeline_model_parallel_size,train_iters,use_pytorch_profiler,profile_step_start,profile_step_end,notes
+wk2-8b-pilot-s4096-mbs1-auto,8b,4096,1,1,auto,4,1,50,false,,,fit-check smoke test for the official 8b fallback geometry
+wk2-8b-pilot-s4096-mbs1-flash,8b,4096,1,1,flash,4,1,50,false,,,explicit backend override for the official 8b fallback geometry

@@ -1,0 +1,17 @@
+run_id,model_preset,seq_len,micro_batch_size,global_batch_size,attention_backend,tensor_model_parallel_size,pipeline_model_parallel_size,train_iters,use_pytorch_profiler,profile_step_start,profile_step_end,notes
+wk2-8b-s4096-mbs1-auto,8b,4096,1,1,auto,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs1-flash,8b,4096,1,1,flash,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs1-fused,8b,4096,1,1,fused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs1-unfused,8b,4096,1,1,unfused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs2-auto,8b,4096,2,2,auto,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs2-flash,8b,4096,2,2,flash,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs2-fused,8b,4096,2,2,fused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s4096-mbs2-unfused,8b,4096,2,2,unfused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs1-auto,8b,8192,1,1,auto,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs1-flash,8b,8192,1,1,flash,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs1-fused,8b,8192,1,1,fused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs1-unfused,8b,8192,1,1,unfused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs2-auto,8b,8192,2,2,auto,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs2-flash,8b,8192,2,2,flash,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs2-fused,8b,8192,2,2,fused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry
+wk2-8b-s8192-mbs2-unfused,8b,8192,2,2,unfused,4,1,50,false,,,fallback throughput matrix based on the official 8b geometry

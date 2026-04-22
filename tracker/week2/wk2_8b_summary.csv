@@ -1,0 +1,16 @@
+log_path,job_id,attention_backend,seq_length,micro_batch_size,global_batch_size,tensor_model_parallel_size,pipeline_model_parallel_size,num_layers,hidden_size,num_attention_heads,num_query_groups,use_pytorch_profiler,warmup_start_iteration,iterations_total,iterations_steady,tokens_per_sec_per_gpu_mean,tokens_per_sec_per_gpu_median,tokens_per_sec_per_gpu_min,tokens_per_sec_per_gpu_max,tokens_per_sec_per_gpu_p10,tokens_per_sec_per_gpu_p90
+logs/wk2-8b-pilot-s4096-mbs1-auto-1918931.log,1918931,AttnBackend.auto,4096,1,1,4,1,32,4096,32,8,False,10,50,41,4442.8,5094,2109,5234,2902.0,5198.0
+logs/wk2-8b-pilot-s4096-mbs1-flash-1918850.log,1918850,AttnBackend.flash,4096,1,1,4,1,32,4096,32,8,False,10,50,41,5010.54,5058,3636,5122,5025.0,5094.0
+logs/wk2-8b-s4096-mbs1-fused-1918956.log,1918956,AttnBackend.fused,4096,1,1,4,1,32,4096,32,8,False,10,50,41,4919.22,4932,4819,4982,4863.0,4960.0
+logs/wk2-8b-s4096-mbs1-unfused-1918957.log,1918957,AttnBackend.unfused,4096,1,1,4,1,32,4096,32,8,False,10,50,41,4175.24,4161,4120,4330,4134.0,4264.0
+logs/wk2-8b-s4096-mbs2-auto-1919165.log,1919165,AttnBackend.auto,4096,2,2,4,1,32,4096,32,8,False,10,50,41,7203.07,7288,5499,7345,7235.0,7324.0
+logs/wk2-8b-s4096-mbs2-flash-1919166.log,1919166,AttnBackend.flash,4096,2,2,4,1,32,4096,32,8,False,10,50,41,6853.61,6907,4549,6964,6879.0,6945.0
+logs/wk2-8b-s4096-mbs2-fused-1919167.log,1919167,AttnBackend.fused,4096,2,2,4,1,32,4096,32,8,False,10,50,41,7012.29,7243,3694,7327,6485.0,7295.0
+logs/wk2-8b-s4096-mbs2-unfused-1919168.log,1919168,AttnBackend.unfused,4096,2,2,4,1,32,4096,32,8,False,10,50,41,5407.76,5931,2220,5965,3360.0,5950.0
+logs/wk2-8b-s8192-mbs1-auto-1919189.log,1919189,AttnBackend.auto,8192,1,1,4,1,32,4096,32,8,False,10,50,41,6773.46,6780,6688,6926,6725.0,6815.0
+logs/wk2-8b-s8192-mbs1-flash-1919190.log,1919190,AttnBackend.flash,8192,1,1,4,1,32,4096,32,8,False,10,50,41,6328.93,6332,6289,6383,6296.0,6353.0
+logs/wk2-8b-s8192-mbs1-fused-1919191.log,1919191,AttnBackend.fused,8192,1,1,4,1,32,4096,32,8,False,10,50,41,6822.66,6831,6617,6889,6777.0,6869.0
+logs/wk2-8b-s8192-mbs1-unfused-1919192.log,1919192,AttnBackend.unfused,8192,1,1,4,1,32,4096,32,8,False,10,50,41,3722.54,3723,3703,3746,3710.0,3737.0
+logs/wk2-8b-s8192-mbs2-auto-1919281.log,1919281,AttnBackend.auto,8192,2,2,4,1,32,4096,32,8,False,10,50,41,7424.37,7424,7385,7465,7398.0,7455.0
+logs/wk2-8b-s8192-mbs2-flash-1919282.log,1919282,AttnBackend.flash,8192,2,2,4,1,32,4096,32,8,False,10,50,41,6583.56,6741,3944,6764,6720.0,6757.0
+logs/wk2-8b-s8192-mbs2-fused-1919283.log,1919283,AttnBackend.fused,8192,2,2,4,1,32,4096,32,8,False,10,50,41,7515.05,7515,7456,7564,7488.0,7544.0
