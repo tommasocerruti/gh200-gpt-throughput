@@ -11,7 +11,7 @@ Run baseline models (350m, 760m, 1.5b) in throughput mode to compute the number 
 
 
 ## Week 4
-
+Got the initial loss curve for the 3 models based on the number of steps.
 
 ## Week 5
 
