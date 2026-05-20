@@ -23,3 +23,5 @@ Ran a fixed-8B, 1-node, `TP=4`, `PP=1` throughput search for Challenge 2 in [tra
 
 
 ## Week 7
+
+Extended Challenge 2 into multi-node scaling in [tracker/week7/challenge_2](./week7/challenge_2). Stage 1 single-node sanity showed `TP=2, PP=1` was the best 4-GPU shape (`7794.49` tokens/sec/GPU), while `TP=1, PP=4` fit but was slower (`6809.52` tokens/sec/GPU with 8 pipeline microbatches). Stage 2 two-node pilots all completed: `TP=2, PP=1` remained best (`7828.07` tokens/sec/GPU, `62624.56` total tokens/sec, scaling efficiency `1.0517`), `TP=1, PP=2` was competitive (`7655.27`, efficiency `1.0285`), and `TP=4, PP=1` underperformed (`7135.49`, efficiency `0.9587`). Submitted the next short-walltime Stage 3 batch with W&B enabled and `TRAIN_ITERS=75`: 4-node TP2 (`2324232`), 8-node TP2 (`2324234`), and 4-node PP2 (`2324235`). Results are in [tracker/week7/challenge_2/wk7_multinode_scaling_results.md](./week7/challenge_2/wk7_multinode_scaling_results.md).
