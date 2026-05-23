@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img">
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #1f2933; }
+.title { font-size: 22px; font-weight: 700; }
+.subtitle { font-size: 13px; fill: #64748b; }
+.axis-label { font-size: 13px; font-weight: 600; fill: #2f3542; }
+.tick { font-size: 12px; fill: #64748b; }
+.legend { font-size: 12px; fill: #1f2933; }
+.note { font-size: 11px; fill: #64748b; }
+</style>
+<text x="100.00" y="42.00" text-anchor="start" class="title">Scaling efficiency stays near or above the Week 6 reference</text>
+<text x="100.00" y="66.00" text-anchor="start" class="subtitle">Efficiency is tokens/sec/GPU divided by the 7443.03 tok/s/GPU Week 6 sustained TP4 reference.</text>
+<rect x="100.00" y="105.00" width="820.00" height="450.00" fill="#ffffff" stroke="#d9dee7" />
+<line x1="100.00" y1="555.00" x2="920.00" y2="555.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="559.00" text-anchor="end" class="tick">0.98</text>
+<line x1="100.00" y1="465.00" x2="920.00" y2="465.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="469.00" text-anchor="end" class="tick">1</text>
+<line x1="100.00" y1="375.00" x2="920.00" y2="375.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="379.00" text-anchor="end" class="tick">1.02</text>
+<line x1="100.00" y1="285.00" x2="920.00" y2="285.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="289.00" text-anchor="end" class="tick">1.04</text>
+<line x1="100.00" y1="195.00" x2="920.00" y2="195.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="199.00" text-anchor="end" class="tick">1.06</text>
+<line x1="100.00" y1="105.00" x2="920.00" y2="105.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="109.00" text-anchor="end" class="tick">1.08</text>
+<line x1="100.00" y1="555.00" x2="100.00" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="100.00" y="578.00" text-anchor="middle" class="tick">4</text>
+<line x1="373.33" y1="555.00" x2="373.33" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="373.33" y="578.00" text-anchor="middle" class="tick">8</text>
+<line x1="646.67" y1="555.00" x2="646.67" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="646.67" y="578.00" text-anchor="middle" class="tick">16</text>
+<line x1="920.00" y1="555.00" x2="920.00" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="920.00" y="578.00" text-anchor="middle" class="tick">32</text>
+<line x1="100.00" y1="555.00" x2="920.00" y2="555.00" stroke="#2f3542" stroke-width="1.2" />
+<line x1="100.00" y1="105.00" x2="100.00" y2="555.00" stroke="#2f3542" stroke-width="1.2" />
+<text x="510.00" y="607.00" text-anchor="middle" class="axis-label">GPUs (world size, log2 spacing)</text>
+<text x="24.00" y="330.00" text-anchor="middle" class="axis-label" transform="rotate(-90 24.00 330.00)">scaling efficiency</text>
+<line x1="100.00" y1="465.00" x2="920.00" y2="465.00" stroke="#c43d3d" stroke-width="1.2" stroke-dasharray="4 4" />
+<text x="930.00" y="469.00" text-anchor="start" class="note">baseline 1</text>
+<polyline points="93.00,252.60 366.33,232.35 639.67,263.40 913.00,327.30" fill="none" stroke="#666666" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" />
+<circle cx="93.00" cy="252.60" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<circle cx="366.33" cy="232.35" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<circle cx="639.67" cy="263.40" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<circle cx="913.00" cy="327.30" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<polyline points="100.00,234.60 373.33,253.50 646.67,321.90 920.00,293.55" fill="none" stroke="#1f77b4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="100.00" cy="234.60" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<circle cx="373.33" cy="253.50" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<circle cx="646.67" cy="321.90" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<circle cx="920.00" cy="293.55" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<polyline points="107.00,217.05 380.33,213.00 653.67,212.55 927.00,226.50" fill="none" stroke="#d95f02" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="107.00" cy="217.05" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<circle cx="380.33" cy="213.00" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<circle cx="653.67" cy="212.55" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<circle cx="927.00" cy="226.50" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<line x1="945.00" y1="141.00" x2="973.00" y2="141.00" stroke="#666666" stroke-width="3" stroke-dasharray="5 4" />
+<circle cx="959.00" cy="141.00" r="4.00" fill="#666666" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="145.00" text-anchor="start" class="legend">TP2 MBS2 original pilots</text>
+<line x1="945.00" y1="161.00" x2="973.00" y2="161.00" stroke="#1f77b4" stroke-width="3" />
+<circle cx="959.00" cy="161.00" r="4.00" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="165.00" text-anchor="start" class="legend">TP2 MBS2 150-it confirmations</text>
+<line x1="945.00" y1="181.00" x2="973.00" y2="181.00" stroke="#d95f02" stroke-width="3" />
+<circle cx="959.00" cy="181.00" r="4.00" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="185.00" text-anchor="start" class="legend">TP2 MBS3 best available</text>
+<text x="100.00" y="646.00" text-anchor="start" class="note">Error bars show p10-p90 over steady iterations. MBS3 prefers 150-it confirmations when present, otherwise 75-it probes.</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img">
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #1f2933; }
+.title { font-size: 22px; font-weight: 700; }
+.subtitle { font-size: 13px; fill: #64748b; }
+.axis-label { font-size: 13px; font-weight: 600; fill: #2f3542; }
+.tick { font-size: 12px; fill: #64748b; }
+.legend { font-size: 12px; fill: #1f2933; }
+.note { font-size: 11px; fill: #64748b; }
+</style>
+<text x="100.00" y="42.00" text-anchor="start" class="title">Parallelism comparison</text>
+<text x="100.00" y="66.00" text-anchor="start" class="subtitle">Main metric is tokens/sec/GPU. Missing bars mean that shape was not part of the final run set.</text>
+<rect x="100.00" y="110.00" width="830.00" height="450.00" fill="#ffffff" stroke="#d9dee7" />
+<line x1="100.00" y1="560.00" x2="930.00" y2="560.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="564.00" text-anchor="end" class="tick">6,000</text>
+<line x1="100.00" y1="470.00" x2="930.00" y2="470.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="474.00" text-anchor="end" class="tick">6,500</text>
+<line x1="100.00" y1="380.00" x2="930.00" y2="380.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="384.00" text-anchor="end" class="tick">7,000</text>
+<line x1="100.00" y1="290.00" x2="930.00" y2="290.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="294.00" text-anchor="end" class="tick">7,500</text>
+<line x1="100.00" y1="200.00" x2="930.00" y2="200.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="204.00" text-anchor="end" class="tick">8,000</text>
+<line x1="100.00" y1="110.00" x2="930.00" y2="110.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="114.00" text-anchor="end" class="tick">8,500</text>
+<line x1="100.00" y1="560.00" x2="930.00" y2="560.00" stroke="#2f3542" stroke-width="1.2" />
+<line x1="100.00" y1="110.00" x2="100.00" y2="560.00" stroke="#2f3542" stroke-width="1.2" />
+<text x="203.75" y="583.00" text-anchor="middle" class="tick">4</text>
+<text x="411.25" y="583.00" text-anchor="middle" class="tick">8</text>
+<text x="618.75" y="583.00" text-anchor="middle" class="tick">16</text>
+<text x="826.25" y="583.00" text-anchor="middle" class="tick">32</text>
+<text x="515.00" y="612.00" text-anchor="middle" class="axis-label">GPUs (world size)</text>
+<text x="24.00" y="335.00" text-anchor="middle" class="axis-label" transform="rotate(-90 24.00 335.00)">tokens/sec/GPU</text>
+<rect x="127.93" y="283.32" width="32.72" height="276.68" fill="#666666" stroke="none" />
+<text x="144.29" y="275.32" text-anchor="middle" class="note">7537</text>
+<rect x="167.84" y="231.61" width="32.72" height="328.39" fill="#1f77b4" stroke="none" />
+<text x="184.20" y="223.61" text-anchor="middle" class="note">7824</text>
+<rect x="207.74" y="226.38" width="32.72" height="333.62" fill="#d95f02" stroke="none" />
+<text x="224.10" y="218.38" text-anchor="middle" class="note">7853</text>
+<rect x="247.64" y="414.29" width="32.72" height="145.71" fill="#2a9d8f" stroke="none" />
+<text x="264.00" y="406.29" text-anchor="middle" class="note">6810</text>
+<rect x="335.43" y="355.61" width="32.72" height="204.39" fill="#666666" stroke="none" />
+<text x="351.79" y="347.61" text-anchor="middle" class="note">7135</text>
+<rect x="375.34" y="237.26" width="32.72" height="322.74" fill="#1f77b4" stroke="none" />
+<text x="391.70" y="229.26" text-anchor="middle" class="note">7793</text>
+<rect x="415.24" y="225.26" width="32.72" height="334.74" fill="#d95f02" stroke="none" />
+<text x="431.60" y="217.26" text-anchor="middle" class="note">7860</text>
+<rect x="455.14" y="262.05" width="32.72" height="297.95" fill="#2a9d8f" stroke="none" />
+<text x="471.50" y="254.05" text-anchor="middle" class="note">7655</text>
+<rect x="582.84" y="257.67" width="32.72" height="302.33" fill="#1f77b4" stroke="none" />
+<text x="599.20" y="249.67" text-anchor="middle" class="note">7680</text>
+<rect x="622.74" y="225.07" width="32.72" height="334.93" fill="#d95f02" stroke="none" />
+<text x="639.10" y="217.07" text-anchor="middle" class="note">7861</text>
+<rect x="662.64" y="305.23" width="32.72" height="254.77" fill="#2a9d8f" stroke="none" />
+<text x="679.00" y="297.23" text-anchor="middle" class="note">7415</text>
+<rect x="790.34" y="249.18" width="32.72" height="310.82" fill="#1f77b4" stroke="none" />
+<text x="806.70" y="241.18" text-anchor="middle" class="note">7727</text>
+<rect x="830.24" y="229.22" width="32.72" height="330.78" fill="#d95f02" stroke="none" />
+<text x="846.60" y="221.22" text-anchor="middle" class="note">7838</text>
+<line x1="955.00" y1="141.00" x2="983.00" y2="141.00" stroke="#666666" stroke-width="3" />
+<circle cx="969.00" cy="141.00" r="4.00" fill="#666666" stroke="white" stroke-width="1.5" />
+<text x="993.00" y="145.00" text-anchor="start" class="legend">TP4 PP1 MBS2</text>
+<line x1="955.00" y1="161.00" x2="983.00" y2="161.00" stroke="#1f77b4" stroke-width="3" />
+<circle cx="969.00" cy="161.00" r="4.00" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<text x="993.00" y="165.00" text-anchor="start" class="legend">TP2 PP1 MBS2</text>
+<line x1="955.00" y1="181.00" x2="983.00" y2="181.00" stroke="#d95f02" stroke-width="3" />
+<circle cx="969.00" cy="181.00" r="4.00" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<text x="993.00" y="185.00" text-anchor="start" class="legend">TP2 PP1 MBS3</text>
+<line x1="955.00" y1="201.00" x2="983.00" y2="201.00" stroke="#2a9d8f" stroke-width="3" />
+<circle cx="969.00" cy="201.00" r="4.00" fill="#2a9d8f" stroke="white" stroke-width="1.5" />
+<text x="993.00" y="205.00" text-anchor="start" class="legend">PP candidate</text>
+<text x="100.00" y="666.00" text-anchor="start" class="note">PP candidate is TP1 PP4 at 4 GPUs and TP1 PP2 where available; pipeline microbatch counts differ and should be noted.</text>
+</svg>

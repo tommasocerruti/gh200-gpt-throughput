@@ -1,0 +1,1334 @@
+START TIME: Thu May 21 16:20:48 CEST 2026
+RUN_ID: wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused
+RUN_VARIANT: stage4-confirm-tp2-2n
+RUN_NNODES: 2
+RUN_WORLD_SIZE: 8
+RUN_TP: 2
+RUN_PP: 1
+RUN_DP: 4
+RUN_MBS: 2
+RUN_GBS: 8
+RUN_SEQ: 8192
+RUN_BACKEND: fused
+RUN_PIPELINE_MICROBATCHES: 1
+error: patch failed: megatron/training/training.py:2041
+error: megatron/training/training.py: patch does not apply
+Megatron patches already applied
+[Thu May 21 16:20:48 CEST 2026] WANDB enabled: project=gipfelsturm-week7 exp=wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused-2336261
+CMD: torchrun --nproc-per-node 4 --nnodes 2 --rdzv_endpoint nid006997:25678 --rdzv_backend c10d --max_restarts 0 --tee 3 /users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/Megatron-LM/pretrain_gpt.py     --transformer-impl transformer_engine --main-grads-dtype bf16 --use-precision-aware-optimizer     --num-layers 32 --hidden-size 4096 --ffn-hidden-size 14336 --num-attention-heads 32 --group-query-attention --num-query-groups 8 --max-position-embeddings 8192 --position-embedding-type rope --normalization RMSNorm --swiglu --untie-embeddings-and-output-weights --seq-length 8192     --micro-batch-size 2 --global-batch-size 8 --train-iters 150 --log-interval 1 --eval-interval 150 --eval-iters 0 --cross-entropy-loss-fusion --disable-bias-linear --optimizer adam --dataloader-type single --no-check-for-nan-in-loss-and-grad --manual-gc --manual-gc-interval 150     --attention-dropout 0.0 --hidden-dropout 0.0 --weight-decay 0.1 --clip-grad 1.0 --adam-beta1 0.9 --adam-beta2 0.95     --lr 3e-4 --lr-decay-style constant --lr-warmup-iters 10     --seed 42 --init-method-std 0.02     --bf16     --tensor-model-parallel-size 2 --pipeline-model-parallel-size 1 --use-distributed-optimizer --overlap-grad-reduce --overlap-param-gather --sequence-parallel     --attention-backend fused     --log-throughput --log-progress --log-timers-to-tensorboard --log-memory-to-tensorboard --log-world-size-to-tensorboard --tensorboard-dir /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/tensorboard     --wandb-save-dir /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/wandb --wandb-project gipfelsturm-week7 --wandb-exp-name wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused-2336261     --tokenizer-type GPT2BPETokenizer --vocab-file /users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/data/gpt2-vocab.json --merge-file /users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/data/gpt2-merges.txt     --data-path /capstor/store/cscs/swissai/infra01/datasets/nvidia/Nemotron-ClimbMix/climbmix_small_megatron/climbmix_small --data-cache-path /iopsstor/scratch/cscs/course_00206/gipfelsturm/cache --split 99,1,0 --num-workers 4
+0: [default0]:/usr/local/lib/python3.12/dist-packages/torch/library.py:357: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+0: [default0]:  Overriding a previously registered kernel for the same operator and the same dispatch key
+0: [default0]:  operator: flash_attn::_flash_attn_backward(Tensor dout, Tensor q, Tensor k, Tensor v, Tensor out, Tensor softmax_lse, Tensor(a6!)? dq, Tensor(a7!)? dk, Tensor(a8!)? dv, float dropout_p, float softmax_scale, bool causal, SymInt window_size_left, SymInt window_size_right, float softcap, Tensor? alibi_slopes, bool deterministic, Tensor? rng_state=None) -> Tensor
+0: [default0]:    registered at /usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:926
+0: [default0]:  dispatch key: ADInplaceOrView
+0: [default0]:  previous kernel: no debug info
+0: [default0]:       new kernel: registered at /usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:926 (Triggered internally at /opt/pytorch/pytorch/aten/src/ATen/core/dispatch/Op
+0: eratorEntry.cpp:208.)
+0: [default0]:  self.m.impl(
+0: [default0]:/users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/Megatron-LM/megatron/training/utils.py:411: UserWarning: Overriding default arguments for tokenizer_type:GPT2BPETokenizer with tokenizer_type:GPT2BPETokenizer
+0: [default0]:  warnings.warn(message)
+0: [default0]:using world size: 8, data-parallel size: 4, context-parallel size: 1, hierarchical context-parallel sizes: None, tensor-model-parallel size: 2, pipeline-model-parallel size: 1
+0: [default0]:Number of virtual stages per pipeline stage: None
+0: [default0]:using torch.bfloat16 for parameters ...
+0: [default0]:------------------------ arguments ------------------------
+0: [default0]:  account_for_embedding_in_pipeline_split ......... False
+0: [default0]:  account_for_loss_in_pipeline_split .............. False
+0: [default0]:  accumulate_allreduce_grads_in_fp32 .............. False
+0: [default0]:  activation_func_clamp_value ..................... None
+0: [default0]:  adam_beta1 ...................................... 0.9
+0: [default0]:  adam_beta2 ...................................... 0.95
+0: [default0]:  adam_eps ........................................ 1e-08
+0: [default0]:  add_bias_linear ................................. False
+0: [default0]:  add_position_embedding .......................... True
+0: [default0]:  add_qkv_bias ............
+0: ........................ False
+0: [default0]:  adlr_autoresume ................................. False
+0: [default0]:  adlr_autoresume_interval ........................ 1000
+0: [default0]:  align_grad_reduce ............................... True
+0: [default0]:  align_param_gather .............................. False
+0: [default0]:  allow_ambiguous_pad_tokens ...................... False
+0: [default0]:  app_tag_run_name ................................ None
+0: [default0]:  app_tag_run_version ............................. 0.0.0
+0: [default0]:  apply_query_key_layer_scaling ................... False
+0: [default0]:  apply_residual_connection_post_layernorm ........ False
+0: [default0]:  apply_rope_fusion ............................... True
+0: [default0]:  apply_wd_to_qk_layernorm ........................ False
+0: [default0]:  async_save ...................................... False
+0: [default0]:  async_tensor_model_parallel_allreduce ........... True
+0: [default0]:  attention_backend ............................... AttnBackend.fused
+0: [default0]:  attention_dropout ............................... 0.0
+0: [default0]:  attention_output_gate ........................... False
+0: [default0]:  attention_softmax_in_fp32 ....................... False
+0: [default0]:  auto_detect_ckpt_format ......................... False
+0: [default0]:  barrier_with_L1_time ............................ True
+0: [default0]:  batch_invariant_mode ............................ False
+0: [default0]:  bert_binary_head ................................ True
+0: [default0]:  bert_embedder_type .............................. megatron
+0: [default0]:  bert_load ....................................... None
+0: [default0]:  bf16 ............................................ True
+0: [default0]:  bias_dropout_fusion ............................. True
+0: [default0]:  bias_gelu_fusion ................................ False
+0: [default0]:  bias_swiglu_fusion .............................. True
+0: [default0]:  biencoder_projection_dim ........................ 0
+0: [default0]:  biencoder_shared_query_context_model ............ False
+0: [default0]:  block_data_path ................................. None
+0: [default0]:  cache_mla_latents ............................... False
+0: [default0]:  calc_ft_timeouts ................................ False
+0: [default0]:  calculate_per_token_loss ........................ False
+0: [default0]:  check_for_large_grads ........................... False
+0: [default0]:  check_for_nan_in_loss_and_grad .................. False
+0: [default0]:  check_for_spiky_loss ............................ False
+0: [default0]:  check_weight_hash_across_dp_replicas_interval ... None
+0: [default0]:  ckpt_assume_constant_structure .................. False
+0: [default0]:  ckpt_convert_format ............................. None
+0: [default0]:  ckpt_convert_save ............................... None
+0: [default0]:  ckpt_convert_update_legacy_dist_opt_format ...... False
+0: [default0]:  ckpt_format ..................................... torch_dist
+0: [default0]:  ckpt_fully_parallel_load ........................ False
+0: [default0]:  ckpt_fully_parallel_save ........................ True
+0: [default0]:  ckpt_fully_parallel_save_deprecated ............. False
+0: [default0]:  ckpt_step ....................................... None
+0: [default0]:  classes_fraction ................................ 1.0
+0: [default0]:  clip_grad ....................................... 1.0
+0: [default0]:  clone_scatter_output_in_embedding ............... True
+0: [default0]:  config_logger_dir ............................... 
+0: [default0]:  consumed_train_samples .......................... 0
+0: [default0]:  consumed_valid_samples .......................... 0
+0: [default0]:  context_parallel_size ........................... 1
+0: [default0]:  cp_comm_type .................................... ['p2p']
+0: [default0]:  cpu_offloading_num_layers ....................... 0
+0: [default0]:  create_all_gather_group ......................... False
+0: [default0]:  create_attention_mask_in_dataloader ............. True
+0: [default0]:  cross_entropy_fusion_impl ....................... native
+0: [default0]:  cross_entropy_loss_fusion ....................... True
+0: [default0]:  cuda_graph_impl ................................. none
+0: [default0]:  cuda_graph_scope ................................ []
+0: [default0]:  cuda_graph_warmup_steps ......................... 3
+0: [default0]:  data_args_path .................................. None
+0: [default0]:  data_cache_path ................................. /iopsstor/scratch/cscs/course_00206/gipfelsturm/cache
+0: [default0]:  data_parallel_random_init ....................... False
+0: [default0]:  data_parallel_sharding_strategy ................. no_shard
+0: [default0]:  data_parallel_size .............................. 4
+0: [default0]:  data_path ....................................... ['/capstor/store/cscs/swissai/infra01/datasets/nvidia/Nemotron-ClimbMix/climbmix_small_megatron/climbmix_small']
+0: [default0]:  data_per_class_fraction ......................... 1.0
+0: [default0]:  data_sharding ................................... True
+0: [default0]:  dataloader_defer_npy_index_mmap ................. False
+0: [default0]:  dataloader_fast_cache_load ...................... False
+0: [default0]:  dataloader_type ................................. single
+0: [default0]:  ddp_average_in_collective ....................... False
+0: [default0]:  ddp_bucket_size ................................. None
+0: [default0]:  ddp_num_buckets ................................. None
+0: [default0]:  ddp_pad_buckets_for_high_nccl_busbw ............. False
+0: [default0]:  ddp_reduce_scatter_with_fp32_accumulation ....... False
+0: [default0]:  decode_only_cuda_graphs ......................... False
+0: [default0]:  decoder_first_pipeline_num_layers ............... None
+0: [default0]:  decoder_last_pipeline_num_layers ................ None
+0: [default0]:  decoder_num_layers .............................. None
+0: [default0]:  decoder_seq_length .............................. None
+0: [default0]:  decoupled_lr .................................... None
+0: [default0]:  decoupled_min_lr ................................ None
+0: [default0]:  decrease_batch_size_if_needed ................... False
+0: [default0]:  defer_embedding_wgrad_compute ................... False
+0: [default0]:  delay_wgrad_compute ............................. False
+0: [default0]:  deprecated_use_mcore_models ..................... False
+0: [default0]:  deterministic_mode .............................. False
+0: [default0]:  dino_bottleneck_size ............................ 256
+0: [default0]:  dino_freeze_last_layer .......................... 1
+0: [default0]:  dino_head_hidden_size ........................... 2048
+0: [default0]:  dino_local_crops_number ......................... 10
+0: [default0]:  dino_local_img_size ............................. 96
+0: [default0]:  dino_norm_last_layer ............................ False
+0: [default0]:  dino_teacher_temp ............................... 0.07
+0: [default0]:  dino_warmup_teacher_temp ........................ 0.04
+0: [default0]:  dino_warmup_teacher_temp_epochs ................. 30
+0: [default0]:  disable_bf16_reduced_precision_matmul ........... False
+0: [default0]:  disable_chunked_prefill ......................... True
+0: [default0]:  disable_jit_fuser ............................... False
+0: [default0]:  disable_straggler_on_startup .................... False
+0: [default0]:  disable_symmetric_registration .................. False
+0: [default0]:  dist_ckpt_format_deprecated ..................... None
+0: [default0]:  dist_ckpt_optim_fully_reshardable ............... False
+0: [default0]:  dist_ckpt_save_pre_mcore_014 .................... False
+0: [default0]:  dist_ckpt_strictness ............................ assume_ok_unexpected
+0: [default0]:  distrib_optim_fully_reshardable_mem_efficient ... False
+0: [default0]:  distribute_saved_activations .................... False
+0: [default0]:  distributed_backend ............................. nccl
+0: [default0]:  distributed_timeout_minutes ..................... 10
+0: [default0]:  distributed_timeout_seconds_after_init .......... None
+0: [default0]:  dsa_indexer_head_dim ............................ None
+0: [default0]:  dsa_indexer_loss_coeff .......................... None
+0: [default0]:  dsa_indexer_n_heads ............................. None
+0: [default0]:  dsa_indexer_topk ................................ None
+0: [default0]:  dsa_indexer_use_sparse_loss ..................... False
+0: [default0]:  dump_param_to_param_group_map ................... None
+0: [default0]:  embedding_init_method_std ....................... None
+0: [default0]:  embedding_path .................................. None
+0: [default0]:  empty_unused_memory_level ....................... 0
+0: [default0]:  enable_cuda_graph ............................... False
+0: [default0]:  enable_experimental ............................. False
+0: [default0]:  enable_ft_package ............................... False
+0: [default0]:  enable_full_sharding_in_hsdp .................... False
+0: [default0]:  enable_gloo_process_groups ...................... True
+0: [default0]:  enable_gpt_oss .................................. False
+0: [default0]:  enable_msc ...................................... True
+0: [default0]:  enable_one_logger ............................... True
+0: [default0]:  encoder_num_layers .............................. 32
+0: [default0]:  encoder_seq_length .............................. 8192
+0: [default0]:  end_weight_decay ................................ 0.1
+0: [default0]:  eod_mask_loss ................................... False
+0: [default0]:  ep_overlap_early_attn_memory_release ............ False
+0: [default0]:  error_injection_rate ............................ 0
+0: [default0]:  error_injection_type ............................ transient_error
+0: [default0]:  eval_interval ................................... 150
+0: [default0]:  eval_iters ...................................... 
+0: 0
+0: [default0]:  evidence_data_path .............................. None
+0: [default0]:  exit_duration_in_mins ........................... None
+0: [default0]:  exit_interval ................................... None
+0: [default0]:  exit_on_missing_checkpoint ...................... False
+0: [default0]:  exit_signal ..................................... 15
+0: [default0]:  exit_signal_handler ............................. False
+0: [default0]:  exit_signal_handler_for_dataloader .............. False
+0: [default0]:  exp_avg_dtype ................................... torch.float32
+0: [default0]:  exp_avg_sq_dtype ................................ torch.float32
+0: [default0]:  experimental_attention_variant .................. None
+0: [default0]:  expert_model_parallel_size ...................... 1
+0: [default0]:  expert_tensor_parallel_size ..................... 2
+0: [default0]:  export_force_local_attention .................... False
+0: [default0]:  export_kd_cfg ................................... None
+0: [default0]:  export_kd_teacher_ckpt_format ................... None
+0: [default0]:  export_kd_teacher_load .......................... None
+0: [default0]:  export_kd_teacher_model_config .................. None
+0: [default0]:  export_kv_cache_quant ........................... none
+0: [default0]:  export_legacy_megatron .......................... False
+0: [default0]:  export_model_type ............................... GPTModel
+0: [default0]:  export_moe_apply_probs_on_input ................. False
+0: [default0]:  export_offline_model ............................ False
+0: [default0]:  export_qk_l2_norm ............................... False
+0: [default0]:  export_quant_cfg ................................ None
+0: [default0]:  export_real_quant_cfg ........................... None
+0: [default0]:  export_te_mcore_model ........................... False
+0: [default0]:  external_cuda_graph ............................. False
+0: [default0]:  fake_process_group .............................. False
+0: [default0]:  ffn_hidden_size ................................. 14336
+0: [default0]:  fim_data ........................................ False
+0: [default0]:  fim_eod_token ................................... <|endoftext|>
+0: [default0]:  fim_fragment_rate ............................... None
+0: [default0]:  fim_middle_token ................................ <fim_middle>
+0: [default0]:  fim_no_prefix ................................... None
+0: [default0]:  fim_pad_token ................................... <fim_pad>
+0: [default0]:  fim_prefix_token ................................ <fim_prefix>
+0: [default0]:  fim_rate ........................................ 0.5
+0: [default0]:  fim_split_sample ................................ None
+0: [default0]:  fim_spm_rate .................................... 0.5
+0: [default0]:  fim_suffix_token ................................ <fim_suffix>
+0: [default0]:  fine_grained_activation_offloading .............. False
+0: [default0]:  finetune ........................................ False
+0: [default0]:  finetune_data_split ............................. train
+0: [default0]:  finetune_hf_dataset ............................. None
+0: [default0]:  first_last_layers_bf16 .......................... False
+0: [default0]:  flash_decode .................................... False
+0: [default0]:  fp16 ............................................ False
+0: [default0]:  fp16_lm_cross_entropy ........................... False
+0: [default0]:  fp32_residual_connection ........................ False
+0: [default0]:  fp4 ............................................. None
+0: [default0]:  fp4_param ....................................... False
+0: [default0]:  fp4_quantizer_factory ........................... None
+0: [default0]:  fp4_recipe ...................................... nvfp4
+0: [default0]:  fp8 ............................................. None
+0: [default0]:  fp8_amax_compute_algo ........................... most_recent
+0: [default0]:  fp8_amax_history_len ............................ 1
+0: [default0]:  fp8_interval .................................... 1
+0: [default0]:  fp8_margin ...................................... 0
+0: [default0]:  fp8_param_gather ................................ False
+0: [default0]:  fp8_quantizer_factory ........................... None
+0: [default0]:  fp8_recipe ...................................... delayed
+0: [default0]:  fp8_wgrad ....................................... True
+0: [default0]:  fsdp_double_buffer .............................. False
+0: [default0]:  fsdp_manual_registration ........................ False
+0: [default0]:  ft_num_warmup_iters ............................. 5
+0: [default0]:  full_validation ................................. False
+0: [default0]:  global_batch_size ............................... 8
+0: [default0]:  glu_linear_offset ............................... 0.0
+0: [default0]:  grad_reduce_in_bf16 ............................. False
+0: [default0]:  gradient_accumulation_fusion .................... True
+0: [default0]:  gradient_reduce_div_fusion ...................... True
+0: [default0]:  group_query_attention ........................... True
+0: [default0]:  grpo_clamp_eps_lower ............................ 0.01
+0: [default0]:  grpo_clamp_eps_upper ............................ 0.01
+0: [default0]:  grpo_entropy_term_weight ........................ 0.0
+0: [default0]:  grpo_filter_groups_with_same_reward ............. False
+0: [default0]:  grpo_group_size ................................. 2
+0: [default0]:  grpo_iterations ................................. 2
+0: [default0]:  grpo_kl_beta .................................... 0.001
+0: [default0]:  grpo_prompts_per_step ........................... 32
+0: [default0]:  head_lr_mult .................................... 1.0
+0: [default0]:  heterogeneous_layers_config_encoded_json ........ None
+0: [default0]:  heterogeneous_layers_config_path ................ None
+0: [default0]:  hidden_dropout .................................. 0.0
+0: [default0]:  hidden_size ..................................... 4096
+0: [default0]:  hierarchical_context_parallel_sizes ............. None
+0: [default0]:  high_priority_stream_groups ..................... []
+0: [default0]:  hybrid_attention_ratio .......................... 0.0
+0: [default0]:  hybrid_context_parallel ......................... False
+0: [default0]:  hybrid_mlp_ratio ................................ 0.0
+0: [default0]:  hybrid_override_pattern ......................... None
+0: [default0]:  hysteresis ...................................... 2
+0: [default0]:  ict_head_size ................................... None
+0: [default0]:  ict_load ........................................ None
+0: [default0]:  img_h ........................................... 224
+0: [default0]:  img_w ........................................... 224
+0: [default0]:  indexer_batch_size .............................. 128
+0: [default0]:  i
+0: ndexer_log_interval ............................ 1000
+0: [default0]:  inference_batch_times_seqlen_threshold .......... -1
+0: [default0]:  inference_coordinator_port ...................... 12346
+0: [default0]:  inference_dynamic_batching ...................... False
+0: [default0]:  inference_dynamic_batching_block_size ........... 256
+0: [default0]:  inference_dynamic_batching_buffer_size_gb ....... 40.0
+0: [default0]:  inference_dynamic_batching_cuda_graph_max_tokens  16384
+0: [default0]:  inference_dynamic_batching_cuda_graph_mixed_prefill_count  16
+0: [default0]:  inference_dynamic_batching_max_requests ......... None
+0: [default0]:  inference_dynamic_batching_max_tokens ........... None
+0: [default0]:  inference_dynamic_batching_num_cuda_graphs ...... 16
+0: [default0]:  inference_dynamic_batching_paused_buffer_size_gb  None
+0: [default0]:  inference_dynamic_batching_track_paused_request_events  False
+0: [default0]:  inference_dynamic_batching_unified_memory_level . 0
+0: [default0]:  inference_fuse_tp_communication ................. False
+0: [default0]:  inference_logging_step_interval ................. 0
+0: [default0]:  inference_max_batch_size ........................ 8
+0: [default0]:  inference_max_seq_length ........................ 2560
+0: [default0]:  inference_rng_tracker ........................... False
+0: [default0]:  inference_wandb_logging ......................... False
+0: [default0]:  init_method_std ................................. 0.02
+0: [default0]:  init_method_xavier_uniform ...................... False
+0: [default0]:  init_model_with_meta_device ..................... False
+0: [default0]:  initial_loss_scale .............................. 4294967296
+0: [default0]:  inprocess_active_world_size ..................... 8
+0: [default0]:  inprocess_barrier_timeout ....................... 120
+0: [default0]:  inprocess_completion_timeout .................... 120
+0: [default0]:  inprocess_empty_cuda_cache ...................... False
+0: [default0]:  inprocess_granularity ........................... node
+0: [default0]:  inprocess_hard_timeout .......................... 90
+0: [default0]:  inprocess_heartbeat_interval .................... 30
+0: [default0]:  inprocess_heartbeat_timeout ..................... 60
+0: [default0]:  inprocess_last_call_wait ........................ 1
+0: [default0]:  inprocess_max_iterations ........................ None
+0: [default0]:  inprocess_monitor_process_interval .............. 1.0
+0: [default0]:  inprocess_monitor_thread_interval ............... 1.0
+0: [default0]:  inprocess_progress_watchdog_interval ............ 1.0
+0: [default0]:  inprocess_restart ............................... False
+0: [default0]:  inprocess_soft_timeout .......................... 60
+0: [default0]:  inprocess_termination_grace_time ................ 1
+0: [default0]:  is_hybrid_model ................................. False
+0: [default0]:  iter_per_epoch .................................. 1250
+0: [default0]:  iterations_to_skip .............................. []
+0: [default0]:  keep_fp8_transpose_cache ........................ False
+0: [default0]:  kitchen_attention_backend ....................... sdpa
+0: [default0]:  kv_ch
+0: annels ..................................... 128
+0: [default0]:  kv_lora_rank .................................... 32
+0: [default0]:  langrl_env_config ............................... None
+0: [default0]:  langrl_external_server .......................... False
+0: [default0]:  langrl_inference_server_conversation_template ... None
+0: [default0]:  langrl_inference_server_type .................... inplace_megatron
+0: [default0]:  layernorm_epsilon ............................... 1e-05
+0: [default0]:  layernorm_zero_centered_gamma ................... False
+0: [default0]:  lazy_mpu_init ................................... None
+0: [default0]:  legacy_tokenizer ................................ False
+0: [default0]:  linear_attention_freq ........................... None
+0: [default0]:  linear_conv_kernel_dim .......................... 4
+0: [default0]:  linear_key_head_dim ............................. 128
+0: [default0]:  linear_num_key_heads ............................ 16
+0: [default0]:  linear_num_value_heads .......................... 32
+0: [default0]:  linear_value_head_dim ........................... 128
+0: [default0]:  load ............................................ None
+0: [default0]:  load_main_params_from_ckpt ...................... False
+0: [default0]:  local_rank ...................................... 0
+0: [default0]:  log_device_memory_used .......................... False
+0: [default0]:  log_energy ...................................... False
+0: [default0]:  log_interval .................................... 1
+0: [default0]:  log_loss_scale_to_tensorboard ................... True
+0: [default0]:  log_max_attention_logit ......................... False
+0: [default0]:  log_memory_interval ............................. None
+0: [default0]:  log_memory_to_tensorboard ....................... True
+0: [default0]:  log_num_zeros_in_grad ........................... False
+0: [default0]:  log_params_norm ................................. False
+0: [default0]:  log_progress .................................... True
+0: [default0]:  log_straggler ................................... False
+0: [default0]:  log_throughput .................................. True
+0: [default0]:  log_timers_to_tensorboard ....................... True
+0: [default0]:  log_validation_ppl_to_tensorboard ............... False
+0: [default0]:  log_world_size_to_tensorboard ................... True
+0: [default0]:  logging_level ................................... None
+0: [default0]:  loss_scale ...................................... None
+0: [default0]:  loss_scale_window ............................... 1000
+0: [default0]:  lr .............................................. 0.0003
+0: [default0]:  lr_decay_iters .................................. None
+0: [default0]:  lr_decay_samples ................................ None
+0: [default0]:  lr_decay_style .................................. constant
+0: [default0]:  lr_warmup_fraction .............................. None
+0: [default0]:  lr_warmup_init .................................. 0.0
+0: [default0]:  lr_warmup_iters ................................. 10
+0: [default0]:  lr_warmup_samples ............................... 0
+0: [default0]:  lr_wsd_decay_iters .............................. None
+0: [default0]:  lr_wsd_decay_samples ............................ None
+0: [default0]:  lr_wsd_decay_style .............................. exponential
+0: [default0]:  main_grads_dtype ................................ torch.bfloat16
+0: [default0]:  main_params_dtype ............................... torch.float32
+0: [default0]:  make_vocab_size_divisible_by .................... 128
+0: [default0]:  mamba_head_dim .................................. 64
+0: [default0]:  mamba_num_groups ................................ 8
+0: [default0]:  mamba_num_heads ................................. None
+0: [default0]:  mamba_state_dim ................................. 128
+0: [default0]:  manual_gc ....................................... True
+0: [default0]:  manual_gc_eval .................................. True
+0: [default0]:  manual_gc_interval .............................. 150
+0: [default0]:  mask_factor ..................................... 1.0
+0: [default0]:  mask_prob ....................................... 0.15
+0: [default0]:  mask_type ....................................... random
+0: [default0]:  masked_softmax_fusion ........................... True
+0: [default0]:  max_position_embeddings ......................... 8192
+0: [default0]:  max_seqlen_per_dp_cp_rank ....................... None
+0: [default0]:  max_tokens_to_oom ............................... 12000
+0: [default0]
+0: :  memory_snapshot_path ............................ snapshot.pickle
+0: [default0]:  merge_file ...................................... /users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/data/gpt2-merges.txt
+0: [default0]:  micro_batch_size ................................ 2
+0: [default0]:  microbatch_group_size_per_vp_stage .............. None
+0: [default0]:  mid_level_dataset_surplus ....................... 0.005
+0: [default0]:  min_loss_scale .................................. 1.0
+0: [default0]:  min_lr .......................................... 0.0
+0: [default0]:  min_offloaded_tensor_size ....................... 1048576
+0: [default0]:  mlp_chunks_for_prefill .......................... 1
+0: [default0]:  mmap_bin_files .................................. True
+0: [default0]:  mock_data ....................................... False
+0: [default0]:  modelopt_enabled ................................ False
+0: [default0]:  moe_apply_probs_on_input ........................ False
+0: [default0]:  moe_aux_loss_coeff .............................. 0.0
+0: [default0]:  moe_deepep_num_sms .............................. 20
+0: [default0]:  moe_enable_deepep ............................... False
+0: [default0]:  moe_enable_routing_replay ....................... False
+0: [default0]:  moe_expert_capacity_factor ...................... None
+0: [default0]:  moe_extended_tp ................................. False
+0: [default0]:  moe_ffn_hidden_size ............................. None
+0: [default0]:  moe_flex_dispatcher_backend ..................... deepep
+0: [default0]:  moe_grouped_gemm ................................ False
+0: [default0]:  moe_hybridep_num_sms ............................ 16
+0: [default0]:  moe_input_jitter_eps ............................ None
+0: [default0]:  moe_latent_size ................................. None
+0: [default0]:  moe_layer_freq .................................. 1
+0: [default0]:  moe_layer_recompute ............................. False
+0: [default0]:  moe_pad_expert_input_to_capacity ................ False
+0: [default0]:  moe_pad_experts_for_cuda_graph_inference ........ False
+0: [default0]:  moe_per_layer_logging ........................... False
+0: [default0]:  moe_permute_fusion .............................. False
+0: [default0]:  moe_router_bias_update_rate ..................... 0.001
+0: [default0]:  moe_router_dtype ................................ None
+0: [default0]:  moe_router_enable_expert_bias ................... False
+0: [default0]:  moe_router_force_load_balancing ................. False
+0: [default0]:  moe_router_fusion ............................... False
+0: [default0]:  moe_router_group_topk ........................... None
+0: [default0]:  moe_router_load_balancing_type .................. aux_loss
+0: [default0]:  moe_router_num_groups ........................... None
+0: [default0]:  moe_router_padding_for_fp8 ...................... False
+0: [default0]:  moe_router_padding_for_quantization ............. False
+0: [default0]:  moe_router_pre_softmax .......................... False
+0: [default0]:  moe_router_score_function ....................... softmax
+0: [default0]:  moe_router_topk ................................. 2
+0: [default0]:  moe_router_topk_scaling_factor ................
+0: .. None
+0: [default0]:  moe_shared_expert_gate .......................... False
+0: [default0]:  moe_shared_expert_intermediate_size ............. None
+0: [default0]:  moe_shared_expert_overlap ....................... False
+0: [default0]:  moe_token_dispatcher_type ....................... allgather
+0: [default0]:  moe_token_drop_policy ........................... probs
+0: [default0]:  moe_upcycling_granularity ....................... 1
+0: [default0]:  moe_use_legacy_grouped_gemm ..................... False
+0: [default0]:  moe_use_upcycling ............................... False
+0: [default0]:  moe_z_loss_coeff ................................ None
+0: [default0]:  mrope_section ................................... None
+0: [default0]:  mscale .......................................... 1.0
+0: [default0]:  mscale_all_dim .................................. 0.0
+0: [default0]:  mtp_loss_scaling_factor ......................... 0.1
+0: [default0]:  mtp_num_layers .................................. None
+0: [default0]:  mtp_standalone .................................. False
+0: [default0]:  multi_latent_attention .......................... False
+0: [default0]:  multiple_validation_sets ........................ False
+0: [default0]:  muon_extra_scale_factor ......................... 1.0
+0: [default0]:  muon_fp32_matmul_prec ........................... medium
+0: [default0]:  muon_momentum ................................... 0.9
+0: [default0]:  muon_num_ns_steps ............................... 5
+0: [default0]:  muon_scale_mode ................................. spectral
+0: [default0]:  muon_split_qkv .................................. True
+0: [default0]:  muon_tp_mode .................................... blockwise
+0: [default0]:  muon_use_nesterov ............................... False
+0: [default0]:  nccl_all_reduce_for_prefill ..................... False
+0: [default0]:  nccl_communicator_config_path ................... None
+0: [default0]:  nccl_ub ......................................... False
+0: [default0]:  no_load_optim ................................... None
+0: [default0]:  no_load_rng ..................................... None
+0: [default0]:  no_persist_layer_norm ........................... False
+0: [default0]:  no_rope_freq ....................................
+0:  None
+0: [default0]:  no_save_optim ................................... None
+0: [default0]:  no_save_rng ..................................... None
+0: [default0]:  no_weight_decay_cond_type ....................... None
+0: [default0]:  non_persistent_ckpt_type ........................ None
+0: [default0]:  non_persistent_global_ckpt_dir .................. None
+0: [default0]:  non_persistent_local_ckpt_algo .................. fully_parallel
+0: [default0]:  non_persistent_local_ckpt_dir ................... None
+0: [default0]:  non_persistent_save_interval .................... None
+0: [default0]:  normalization ................................... RMSNorm
+0: [default0]:  num_attention_heads ............................. 32
+0: [default0]:  num_channels .................................... 3
+0: [default0]:  num_classes ..................................... 1000
+0: [default0]:  num_dataset_builder_threads ..................... 1
+0: [default0]:  num_distributed_optimizer_instances ............. 1
+0: [default0]:  num_experts ..................................... None
+0: [default0]:  num_layers ...................................... 32
+0: [default0]:  num_layers_at_end_in_bf16 ....................... 1
+0: [default0]:  num_layers_at_start_in_bf16 ..................... 1
+0: [default0]:  num_layers_per_virtual_pipeline_stage ........... None
+0: [default0]:  num_query_groups ................................ 8
+0: [default0]:  num_virtual_stages_per_pipeline_rank ............ None
+0: [default0]:  num_workers ..................................... 4
+0: [default0]:  object_storage_cache_path ....................... None
+0: [default0]:  offload_modules ................................. []
+0: [default0]:  one_logger_async ................................ False
+0: [default0]:  one_logger_project .............................. megatron-lm
+0: [default0]:  one_logger_run_name ............................. None
+0: [default0]:  onnx_safe ....................................... None
+0: [default0]:  openai_gelu ..................................... False
+0: [default0]:  optimizer ....................................... adam
+0: [default0]:  optimizer_cpu_offload ........................... False
+0: [default0]:  optimizer_offload_fraction ...................... 1.0
+0: [default0]:  outer_dp_sharding_strategy ...................... no_shard
+0: [default0]:  output_bert_embeddings .......................... False
+0: [default0]:  overlap_cpu_optimizer_d2h_h2d ................... False
+0: [default0]:  overlap_grad_reduce ............................. True
+0: [default0]:  overlap_moe_expert_parallel_comm ................ False
+0: [default0]:  overlap_p2p_comm ................................ False
+0: [default0]:  overlap_p2p_comm_warmup_flush ................... False
+0: [default0]:  overlap_param_gather ............................ True
+0: [default0]:  overlap_param_gather_with_optimizer_step ........ False
+0: [default0]:  override_opt_param_scheduler .................... False
+0: [default0]:  padded_vocab_size .............................
+0: .. None
+0: [default0]:  params_dtype .................................... torch.bfloat16
+0: [default0]:  patch_dim ....................................... 16
+0: [default0]:  per_dataset_sequences_path ...................... None
+0: [default0]:  per_split_data_args_path ........................ None
+0: [default0]:  perform_initialization .......................... True
+0: [default0]:  perform_rl_step ................................. False
+0: [default0]:  phase_transition_iterations ..................... None
+0: [default0]:  pin_cpu_grads ................................... True
+0: [default0]:  pin_cpu_params .................................. True
+0: [default0]:  pipeline_model_parallel_comm_backend ............ None
+0: [default0]:  pipeline_model_parallel_layout .................. None
+0: [default0]:  pipeline_model_parallel_size .................... 1
+0: [default0]:  position_embedding_type ......................... rope
+0: [default0]:  pretrained_checkpoint ........................... None
+0: [default0]:  profile ......................................... False
+0: [default0]:  profile_ranks ................................... [0]
+0: [default0]:  profile_step_end ................................ 12
+0: [default0]:  profile_step_start .............................. 10
+0: [default0]:  q_lora_rank ..................................... None
+0: [default0]:  qk_clip ......................................... False
+0: [default0]:  qk_clip_alpha ................................... 0.5
+0: [default0]:  qk_clip_threshold ............................... 100
+0: [default0]: 
+0:  qk_head_dim ..................................... 128
+0: [default0]:  qk_l2_norm ...................................... False
+0: [default0]:  qk_layernorm .................................... False
+0: [default0]:  qk_pos_emb_head_dim ............................. 64
+0: [default0]:  query_in_block_prob ............................. 0.1
+0: [default0]:  quick_geglu ..................................... False
+0: [default0]:  rampup_batch_size ............................... None
+0: [default0]:  rank ............................................ 0
+0: [default0]:  recompute_granularity ........................... None
+0: [default0]:  recompute_method ................................ None
+0: [default0]:  recompute_modules ............................... None
+0: [default0]:  recompute_num_layers ............................ None
+0: [default0]:  record_memory_history ........................... False
+0: [default0]:  refit_method .................................... gloo
+0: [default0]:  relative_attention_max_distance ................. 128
+0: [default0]:  relative_attention_num_buckets .................. 32
+0: [default0]:  replication ..................................... False
+0: [default0]:  replication_factor .............................. 2
+0: [default0]:  replication_jump ................................ None
+0: [default0]:  rerun_mode ...................................... validate_results
+0: [default0]:  reset_attention_mask ............................ False
+0: [default0]:  reset_position_ids .............................. False
+0: [default0]:  result_rejected_tracker_filename ................ None
+0: [default0]:  retriever_report_topk_accuracies ................ []
+0: [default0]:  retriever_score_scaling ......................... False
+0: [default0]:  reuse_grad_buf_for_mxfp8_param_ag ............... False
+0: [default0]:  rl_default_temperature .......................... 1.0
+0: [default0]:  rl_default_top_k ................................ -1
+0: [default0]:  rl_default_top_p ................................ 0
+0: [default0]:  rl_importance_sampling_truncation_coef .......... None
+0: [default0]:  rl_inference_expert_model_parallel_size ......... None
+0: [default0]:  rl_inference_expert_tensor_model_parallel_size .. None
+0: [default0]:  rl_inference_logprobs_is_correction ............. False
+0: [default0]:  rl_inference_model_unified_memory_level ......... 0
+0: [default0]:  rl_inference_pipeline_model_parallel_size ....... None
+0: [default0]:  rl_inference_tensor_model_parallel_size ......... None
+0: [default0]:  rl_offload_inference_model_weights_when_idle .... False
+0: [default0]:  rl_offload_kv_cache_during_training ............. False
+0: [default0]:  rl_offload_optimizer_during_inference ........... False
+0: [default0]:  rl_parallel_generation_tasks .................... 512
+0: [default0]:  rl_partial_rollouts ............................. False
+0: [default0]:  rl_prompts_per_eval ............................. 32
+0: [default0]:  rl_remove_kv_cache_during_training .............. False
+0: [default0]:  rl_reset_cuda_graphs ............................ False
+0: [default0]:  rl_sequence_packing_algo ........................ fifo
+0: [default0]:  rl_sequence_packing_max_sequences_per_bin ....... 50
+0: [default0]:  rl_skip_bos_token ............................... False
+0: [default0]:  rl_training_cuda_graphs ......................... False
+0: [default0]:  rl_use_sequence_packing ......................... False
+0: [default0]:  rl_verify_model_weights_swap .................... False
+0: [default0]:  rope_scaling_factor ............................. 8.0
+0: [default0]:  rope_type ....................................... None
+0: [default0]:  rotary_base ..................................... 10000
+0: [default0]:  rotary_interleaved .............................. False
+0: [default0]:  rotary_percent .................................. 1.0
+0: [default0]:  rotary_scaling_factor ........................... 1.0
+0: [default0]:  rotary_seq_len_interpolation_factor ............. None
+0: [default0]:  run_workload_inspector_server ................... False
+0: [default0]:  sample_rate ..................................... 1.0
+0: [default0]:  save ............................................ None
+0: [default0]:  save_dgrads_interval ............................ None
+0: [default0]:  save_interval ................................... None
+0: [default0]:  save_retain_interval ............................ None
+0: [default0]:  save_wgrads_interval ............................ None
+0: [default0]:  scatter_gather_tensors_in_pipeline .............. True
+0: [default0]:  seed ............................................ 42
+0: [default0]:  seq_length ...................................... 8192
+0: [default0]:  sequence_parallel ............................... True
+0: [default0]:  sft ............................................. False
+0: [default0]:  sft_tokenizer_prompt_format ..................... nemotron-h-aligned
+0: [default0]:  sgd_momentum .................................... 0.9
+0: [default0]:  sharp_enabled_group ............................. None
+0: [default0]:  short_seq_prob .................................. 0.1
+0: [default0]:  skip_train ...................................... False
+0: [default0]:  skipped_train_samples ........................... 0
+0: [default0]:  softmax_type .................................... vanilla
+0: [default0]:  spec ............................................ None
+0: [default0]:  split .........................................
+0: .. 99,1,0
+0: [default0]:  squared_relu .................................... False
+0: [default0]:  start_weight_decay .............................. 0.1
+0: [default0]:  straggler_ctrlr_port ............................ 65535
+0: [default0]:  straggler_minmax_count .......................... 1
+0: [default0]:  strict_fsdp_dtensor_load ........................ True
+0: [default0]:  suggested_communication_unit_size ............... None
+0: [default0]:  swiglu .......................................... True
+0: [default0]:  swin_backbone_type .............................. tiny
+0: [default0]:  symmetric_ar_type ............................... None
+0: [default0]:  te_precision_config_file ........................ None
+0: [default0]:  te_rng_tracker .................................. False
+0: [default0]:  tensor_model_parallel_size ...................... 2
+0: [default0]:  tensorboard_dir ................................. /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/tensorboard
+0: [default0]:  tensorboard_log_interval ........................ 1
+0: [default0]:  tensorboard_queue_size .......................... 1000[default0]:
+0: [default0]:  test_data_path .................................. None
+0: [default0]:  test_mode ....................................... False
+0: [default0]:  tiktoken_num_special_tokens ..................... 1000
+0: [default0]:  tiktoken_pattern ................................ None
+0: [default0]:  tiktoken_special_tokens ......................... None
+0: [default0]:  timing_log_level ................................ 0
+0: [default0]:  timing_log_option ............................... minmax
+0: [default0]:  titles_data_path ................................ None
+0: [default0]:  tokenizer_hf_include_special_tokens ............. False
+0: [default0]:  tokenizer_hf_use_fast ........................... False
+0: [default0]:  tokenizer_metadata .............................. None
+0: [default0]:  tokenizer_model ................................. None
+0: [default0]:  tokenizer_sentencepiece_legacy .................. False
+0: [default0]:  tokenizer_special_tokens ........................ None
+0: [default0]:  tokenizer_type .................................. GPT2BPETokenizer
+0: [default0]:  torch_fsdp2_reshard_after_forward ............... True
+0: [default0]:  tp_comm_bootstrap_backend ....................... nccl
+0: [default0]:  tp_comm_bulk_dgrad .............................. True
+0: [default0]:  tp_comm_bulk_wgrad .............................. True
+0: [default0]:  tp_comm_overlap ................................. False
+0: [default0]:  tp_comm_overlap_ag .............................. True
+0: [default0]:  tp_comm_overlap_cfg ............................. None
+0: [default0]:  tp_comm_overlap_rs .............................. True
+0: [default0]:  tp_comm_overlap_rs_dgrad ........................ False
+0: [default0]:  tp_comm_split_ag ................................ True
+0: [default0]:  tp_comm_split_rs ................................ True
+0: [default0]:  train_data_path ................................. None
+0: [default0]:  train_iters ..................................... 150
+0: [default0]:  train_samples ................................... None
+0: [default0]:  train_sync_interval ............................. None
+0: [default0]:  transformer_impl ................................ transformer_engine
+0: [default0]:  transformer_pipeline_model_parallel_size ........ 1
+0: [default0]:  trust_remote_code ............................... False
+0: [default0]:  untie_embeddings_and_output_weights ............. True
+0: [default0]:  use_checkpoint_args ............................. False
+0: [default0]:  use_checkpoint_opt_param_scheduler .............. False
+0: [default0]:  use_cpu_initialization .......................... None
+0: [default0]:  use_dist_ckpt ................................... True
+0: [default0]:  use_dist_ckpt_deprecated ........................ False
+0: [default0]:  use_distributed_optimizer ....................... True
+0: [default0]:  use_flash_attn .................................. False
+0: [default0]:  use_fused_weighted_squared_relu ................. False
+0: [default0]:  use_kitchen_attention ........................... False
+0: [default0]:  use_legacy_models ............................... False
+0: [default0]:  use_legacy_static_engine ........................ False
+0: [default0]:  use_mamba_mem_eff_path .......................... True
+0: [default0]:  use_megatron_fsdp ............................... False
+0: [default0]:  use_mp_args_from_checkpoint_args ................ False
+0: [default0]:  use_one_sent_docs ............................... False
+0: [default0]:  use_persistent_ckpt_worker ......................
+0:  False
+0: [default0]:  use_precision_aware_optimizer ................... True
+0: [default0]:  use_pytorch_profiler ............................ False
+0: [default0]:  use_ring_exchange_p2p ........................... False
+0: [default0]:  use_rope_scaling ................................ False
+0: [default0]:  use_rotary_position_embeddings .................. False
+0: [default0]:  use_sharp ....................................... False
+0: [default0]:  use_te_activation_func .......................... False
+0: [default0]:  use_tokenizer_model_from_checkpoint_args ........ True
+0: [default0]:  use_torch_fsdp2 ................................. False
+0: [default0]:  use_torch_optimizer_for_cpu_offload ............. False
+0: [default0]:  use_tp_pp_dp_mapping ............................ False
+0: [default0]:  v_head_dim ...................................... 128
+0: [default0]:  valid_data_path ................................. None
+0: [default0]:  variable_seq_lengths ............................ False
+0: [default0]:  virtual_pipeline_model_parallel_size ............ None
+0: [default0]:  vision_backbone_type ............................ vit
+0: [default0]:  vision_pretraining .............................. False
+0: [default0]:  vision_pretraining_type ......................... classify
+0: [default0]:  vocab_extra_ids ................................. 0
+0: [default0]:  vocab_file ...................................... /users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/data/gpt2-vocab.json
+0: [default0]:  vocab_size ...................................... None
+0: [default0]:  wandb_entity .................................... None
+0: [default0]:  wandb_exp_name .................................. wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused-2336261
+0: [default0]:  wandb_project ................................... gipfelsturm-week7
+0: [default0]:  wandb_save_dir .................................. /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/wandb
+0: [default0]:  weight_decay .................................... 0.1
+0: [default0]:  weight_decay_incr_style ......................... constant
+0: [default0]:  wgrad_deferral_limit ............................ 0
+0: [default0]:  window_attn_skip_freq ........................... None
+0: [default0]:  window_size ..................................... None
+0: [default0]:  world_size ...................................... 8
+0: [default0]:  yaml_cfg ........................................ None
+0: [default0]:-------------------- end of arguments ---------------------
+0: [default0]:INFO:megatron.core.num_microbatches_calculator:setting number of microbatches to constant 1
+0: [default0]:> building GPT2BPETokenizer tokenizer ...
+0: [default0]:WARNING:megatron.core.datasets.megatron_tokenizer:You're using the legacy tokenizer system, which is deprecated and will be removed in a future release. Please migrate to the new tokenizer system (`megatron.core.tokenizers.MegatronTokenizer`).
+0: [default0]: > padded vocab (size: 50257) with 175 dummy tokens (new size: 50432)
+0: [default0]:WARNING:megatron.core.rerun_state_machine:RerunStateMachine initialized in mode RerunMode.VALIDATE_RESULTS
+0: [default0]:> initializing torch distributed ...
+0: [default3]:[W521 16:21:30.122103848 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+0: [default2]:[W521 16:21:30.126037721 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+0: [default1]:[W521 16:21:30.124284330 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+0: [default0]:[W521 16:21:35.130084138 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+1: [default3]:> setting tensorboard ...
+1: [default0]:[W521 16:21:36.913900517 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+1: [default2]:[W521 16:21:36.913900357 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+1: [default1]:[W521 16:21:36.913901829 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+1: [default3]:wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+1: [default3]:wandb: Currently logged in as: tommasocerruti (cler) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+1: [default3]:wandb: setting up run mzrhgi5h
+1: [default3]:wandb: Tracking run with wandb version 0.25.0
+1: [default3]:wandb: Run data is saved locally in /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/wandb/wandb/run-20260521_162136-mzrhgi5h
+1: [default3]:wandb: Run `wandb offline` to turn off syncing.
+1: [default3]:wandb: Syncing run wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused-2336261
+1: [default3]:wandb: ⭐️ View project at https://wandb.ai/cler/gipfelsturm-week7
+1: [default3]:wandb: 🚀 View run at https://wandb.ai/cler/gipfelsturm-week7/runs/mzrhgi5h
+1: [default3]:WARNING: one_logger package is required to enable e2e metrics tracking. please go to https://confluence.nvidia.com/display/MLWFO/Package+Repositories for details to install it
+0: [default1]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default3]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default1]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default3]:[W521 16:21:38.204790489 ProcessGroupNCCL.cpp:941] Warning: TORCH_NCCL_AVOID_RECORD_STREAMS is the default now, this environment variable is thus deprecated. (function operator())
+1: [default3]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default3]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default3]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default1]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default1]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default3]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default3]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default1]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default1]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default2]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default0]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default2]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default0]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default0]:[rank4]:[W521 16:21:46.962620983 ProcessGroupNCCL.cpp:5163] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+1: [default2]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default2]:[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default0]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+1: [default0]:[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default0]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default0]:[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default0]:> initialized tensor model parallel with size 2
+0: [default0]:> initialized pipeline model parallel with size 1
+0: [default0]:> setting random seeds to 42 ...
+0: [default0]:> compiling dataset index builder ...
+0: [default2]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default2]:[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+0: [default0]:make: Entering directory '/users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/Megatron-LM/megatron/core/datasets'
+0: [default0]:/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+0: [default0]:  return func(*args, **kwargs)
+0: [default0]:[rank0]:[W521 16:21:46.721832821 ProcessGroupNCCL.cpp:5163] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+0: [default0]:make: Nothing to be done for 'default'.
+0: [default0]:make: Leaving directory '/users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/Megatron-LM/megatron/core/datasets'
+0: [default0]:>>> done with dataset index builder. Compilation time: 0.066 seconds
+0: [default0]:> compiling and loading fused kernels ...
+0: [default0]:>>> done with compiling and loading fused kernels. Compilation time: 2.547 seconds
+0: [default0]:/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+0: [default0]:  return func(*args, **kwargs)
+0: [default0]:time to initialize megatron (seconds): 22.503
+0: [default0]:[after in-process setup and before initialize_megatron] datetime: 2026-05-21 16:21:30.348668 
+0: [default0]:[after in-job setup and before initialize_megatron] datetime: 2026-05-21 16:21:30.381266 
+1: [default3]:INFO:megatron.core.timers:(min, max) time across ranks (ms):
+1: [default3]:    startup-program-entry-spread ...................: (0.44, 1.03)
+1: [default3]:    startup-library-setup ..........................: (23292.37, 28756.39)
+1: [default3]:    startup-program-setup ..........................: (111.32, 125.70)
+1: [default3]:    startup-in-process-setup .......................: (0.00, 0.00)
+1: [default3]:    startup-in-job-setup ...........................: (32.43, 33.74)
+1: [default3]:    startup-initialize-megatron ....................: (12955.11, 18405.54)
+1: [default3]:    startup-set-jit-fusion-options .................: (1966.05, 2839.93)
+1: [default3]:    all-reduce-start-timestamps-tensor .............: (1.44, 875.25)
+1: [default3]:    startup-megatron-init-local ....................: (15830.27, 21279.33)
+1: [default3]:    startup-megatron-init-global ...................: (44698.20, 44698.47)
+0: [default0]:[before library-setup] datetime: 2026-05-21 16:21:06.930259
+0: [default0]:[after library-setup] datetime: 2026-05-21 16:21:30.223171
+0: [default0]:[before megatron-init] datetime: 2026-05-21 16:21:30.348667
+0: [default0]:[after megatron is initialized] datetime: 2026-05-21 16:21:51.912839 
+0: [default0]:building GPT model ...
+0: [default1]: > number of parameters on (tensor, pipeline) model parallel rank (1, 0): 3696496640
+0: [default0]: > number of parameters on (tensor, pipeline) model parallel rank (0, 0): 3696496640
+0: [default0]:INFO:megatron.core.distributed.distributed_data_parallel:Setting up DistributedDataParallel with config DistributedDataParallelConfig(grad_reduce_in_fp32=False, overlap_grad_reduce=True, overlap_param_gather=True, align_param_gather=False, use_distributed_optimizer=True, num_distributed_optimizer_instances=1, check_for_nan_in_grad=False, check_for_large_grads=False, bucket_size=40000000, pad_buckets_for_high_nccl_busbw=False, reduce_scatter_with_fp32_accumulation=False, average_in_collective=False, fp8_param_gather=False, reuse_grad_buf_for_mxfp8_param_ag=False, use_megatron_fsdp=False, use_custom_fsdp=False, data_parallel_sharding_strategy='no_shard', gradient_reduce_div_fusion=True, suggested_communication_unit_size=None, preserve_fp32_weights=True, keep_fp8_transpose_cache=False, nccl_ub=False, fsdp_double_buffer=False, outer_dp_sharding_strategy='no_shard', disable_symmetric_registration=False, fsdp_
+0: manual_registration=False, delay_wgrad_compute=False)
+0: [default0]:INFO:megatron.core.distributed.param_and_grad_buffer:Number of buckets for gradient all-reduce / reduce-scatter: 65
+0: [default0]:Params for bucket 1 (103284736 elements, 103284736 padded size):
+0: [default0]:	module.output_layer.weight
+0: [default0]:Params for bucket 2 (88084480 elements, 88084480 padded size):
+0: [default0]:	module.decoder.final_layernorm.weight
+0: [default0]:	module.decoder.layers.31.mlp.linear_fc1.weight
+0: [default0]:	module.decoder.layers.31.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 3 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.30.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.31.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.31.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.31.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.31.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 4 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.30.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 5 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.30.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.29.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.30.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.30.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.30.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 6 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.29.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 7 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.29.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.28.mlp.linear_
+0: fc2.weight
+0: [default0]:	module.decoder.layers.29.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.29.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.29.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 8 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.28.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 9 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.28.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.28.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.27.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.28.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.28.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 10 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.27.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 11 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decod
+0: er.layers.26.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.27.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.27.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.27.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.27.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 12 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.26.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 13 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.25.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.26.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.26.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.26.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.26.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 14 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.25.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 15 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.25.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.25.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.24.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.25.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.25.self_attention.linear_q
+0: kv.layer_norm_weight
+0: [default0]:Params for bucket 16 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.24.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 17 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.23.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.24.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.24.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.24.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.24.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:Params for bucket 18 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.23.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 19 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.23.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.22.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.23.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.2
+0: 3.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.23.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 20 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.22.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 21 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.22.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.22.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.22.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.21.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.22.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 22 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.21.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 23 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.21.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.21.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.20.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.21.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.21.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 24 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.20.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 25 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.20.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.20.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.20.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.20.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.19.m
+0: lp.linear_fc2.weight
+0: [default0]:Params for bucket 26 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.19.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 27 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.19.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.18.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.19.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.19.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.19.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 28 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.18.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 29 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.18.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.18.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.17.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.18.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.18.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:Params for bucket 30 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.17.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 31 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.17.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.17.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.17.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.17.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.16.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 32 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.16.m
+0: lp.linear_fc1.weight
+0: [default0]:Params for bucket 33 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.16.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.16.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.16.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.16.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.15.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 34 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.15.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 35 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.15.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.15.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.15.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.14.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.15.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:Params for bucket 36 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.14.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 37 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.14.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.13.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.14.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.14.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.14.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 38 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.13.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 39 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.13.mlp.lin
+0: ear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.13.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.13.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.12.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.13.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 40 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.12.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 41 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.12.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.11.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.12.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.12.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.12.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 42 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.11.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 43 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.10.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.11.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.11.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.11.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.11.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:Params for bucket 44 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.10.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 45 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.10.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.10.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.10.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.10.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.9.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 46 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.9.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 47 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.9.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.9.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.8.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.9.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.9.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 48 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.8.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 49 (50339840 elements, 50339
+0: 840 padded size):
+0: [default0]:	module.decoder.layers.8.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.7.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.8.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.8.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.8.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:Params for bucket 50 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.7.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 51 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.6.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.7.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.7.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.7.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.7.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 52 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.6.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 53 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.6.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.6.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.6.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.5.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.6.self_attention.linear_proj.weight
+0: [default0]:Params for bucket 54 (58720256 element
+0: s, 58720256 padded size):
+0: [default0]:	module.decoder.layers.5.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 55 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.5.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.5.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.5.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.5.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.4.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 56 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.4.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 57 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.4.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.3.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.4.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.4.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.4.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 58 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.3.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 59 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.3.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.3.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.2.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.3.self_attention.linear_qkv.lay
+0: er_norm_weight
+0: [default0]:	module.decoder.layers.3.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 60 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.2.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 61 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.2.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.1.mlp.linear_fc2.weight
+0: [default0]:	module.decoder.layers.2.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.2.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.2.self_attention.linear_qkv.weight
+0: [default0]:Params for bucket 62 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.1.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 63 (50339840 elements, 50339840 padded size):
+0: [default0]:	module.decoder.layers.1.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.decoder.layers.1.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.1.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.1.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.0.mlp.linear_fc2.weight
+0: [default0]:Params for bucket 64 (58720256 elements, 58720256 padded size):
+0: [default0]:	module.decoder.layers.0.mlp.linear_fc1.weight
+0: [default0]:Params for bucket 65 (124264448 elements, 124264448 padded size):
+0: [default0]:	module.decoder.layers.0.self_attention.linear_proj.weight
+0: [default0]:	module.decoder.layers.0.self_attention.linear_qkv.weight
+0: [default0]:	module.decoder.layers.0.self_attention.linear_qkv.layer_norm_weight
+0: [default0]:	module.decoder.layers.0.mlp.linear_fc1.layer_norm_weight
+0: [default0]:	module.embedding.word_embeddings.weight
+0: [default0]:INFO:megatron.core.optimizer:Setting up optimizer with config AdamOptimizerConfig(lr=0.0003, min_lr=0.0, decoupled_lr=None, decoupled_min_lr=None, weight_decay=0.1, apply_wd_to_qk_layernorm=False, fp8_recipe='delayed', fp16=False, bf16=True, reuse_grad_buf_for_mxfp8_param_ag=False, params_dtype=torch.bfloat16, use_precision_aware_optimizer=True, store_param_remainders=True, main_grads_dtype=torch.bfloat16, main_params_dtype=torch.float32, exp_avg_dtype=torch.float32, exp_avg_sq_dtype=torch.float32, optimizer='adam', loss_scale=None, initial_loss_scale=4294967296, min_loss_scale=1.0, loss_scale_window=1000, hysteresis=2, adam_beta1=0.9, adam_beta2=0.95, adam_eps=1e-08, decoupled_weight_decay=True, sgd_momentum=0.9, muon_momentum=0.9, muon_split_qkv=True, muon_use_nesterov=False, muon_scale_mode='spectral', muon_fp32_matmul_prec='medium', muon_num_ns_steps=5, muon_tp_mode='blockwise', muon_extra_scale_factor=1.0, use_distributed_optimizer=True, overlap_param_gather=True, overlap_param_gather_with_opt
+0: imizer_step=False, optimizer_cpu_offload=False, optimizer_offload_fraction=1.0, use_torch_optimizer_for_cpu_offload=False, overlap_cpu_optimizer_d2h_h2d=False, pin_cpu_grads=True, pin_cpu_params=True, clip_grad=1.0, log_num_zeros_in_grad=False, barrier_with_L1_time=True, timers=<megatron.core.timers.Timers object at 0x40081da5d610>, config_logger_dir='')
+0: [default0]:INFO:megatron.core.optimizer_param_scheduler:> learning rate decay style: constant
+0: [default0]:[after model, optimizer, and learning rate scheduler are built] datetime: 2026-05-21 16:21:54.006622 
+0: [default0]:> building train, validation, and test datasets ...
+0: [default0]: > datasets target sizes (minimum size):
+0: [default0]:    train:      1200
+0: [default0]:    validation: 0
+0: [default0]:    test:       0
+0: [default0]:INFO:megatron.core.datasets.blended_megatron_dataset_config:Let split_matrix = [(0, 0.99), (0.99, 1.0), None]
+0: [default0]:> building train, validation, and test datasets for GPT ...
+0: [default0]:INFO:megatron.core.datasets.blended_megatron_dataset_builder:Building GPTDataset splits with sizes=(1200, 0, 0) and config=GPTDatasetConfig(random_seed=42, sequence_length=8192, blend=(['/capstor/store/cscs/swissai/infra01/datasets/nvidia/Nemotron-ClimbMix/climbmix_small_megatron/climbmix_small'], None), blend_per_split=None, multiple_validation_sets=False, full_validation=False, split='99,1,0', split_matrix=[(0, 0.99), (0.99, 1.0), None], num_dataset_builder_threads=1, path_to_cache='/iopsstor/scratch/cscs/course_00206/gipfelsturm/cache', mmap_bin_files=True, mock=False, tokenizer=<megatron.core.tokenizers.text.models.default_tokenizer.DefaultTokenizerText object at 0x40091f1cda00>, mid_level_dataset_surplus=0.005, allow_ambiguous_pad_tokens=False, fast_cache_load=False, defer_npy_index_mmap=False, reset_posi
+0: tion_ids=False, reset_attention_mask=False, eod_mask_loss=False, create_attention_mask=True, drop_last_partial_validation_sequence=True, add_extra_token_to_sequence=True, object_storage_cache_path=None, data_parallel_size=4, sequence_parallel_size=2, hybrid_context_parallel=False, sequences_per_dataset=None, token_dtype_code=8, context_parallel_size=1)
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:Load the _IndexReader from /capstor/store/cscs/swissai/infra01/datasets/nvidia/Nemotron-ClimbMix/climbmix_small_megatron/climbmix_small.idx
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:	Extract the sequence lengths
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:	Extract the sequence pointers
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:	Extract the document indices
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:> total number of sequences: 48965906
+0: [default0]:INFO:megatron.core.datasets.indexed_dataset:> total number of documents: 48965906
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:Load the GPTDataset train indices
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:	Load the document index from 7b8d12189e0bda43dd84cfeb0bf10ea4-GPTDataset-train-document_index.npy
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:	Load the sample index from 7b8d12189e0bda43dd84cfeb0bf10ea4-GPTDataset-train-sample_index.npy
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:	Load the shuffle index from 7b8d12189e0bda43dd84cfeb0bf10ea4-GPTDataset-train-shuffle_index.npy
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 4306413
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:Load the GPTDataset valid indices
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:	Load the document index from 4fb7b8cf0b7d2dec36ff921ef1438594-GPTDataset-valid-document_index.npy
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:	Load the sample index from 4fb7b8cf0b7d2dec36ff921ef1438594-GPTDataset-valid-sample_index.npy
+0: [default0]:INFO:megatron.cor
+0: e.datasets.gpt_dataset:	Load the shuffle index from 4fb7b8cf0b7d2dec36ff921ef1438594-GPTDataset-valid-shuffle_index.npy
+0: [default0]:INFO:megatron.core.datasets.gpt_dataset:> total number of samples: 30822
+0: [default0]:> finished creating GPT datasets ...
+1: [default3]:INFO:megatron.core.timers:(min, max) time across ranks (ms):
+1: [default3]:    model-and-optimizer-setup ......................: (2087.51, 2090.66)
+1: [default3]:    train/valid/test-data-iterators-setup ..........: (1093.31, 1370.14)
+0: [default0]:[after dataloaders are built] datetime: 2026-05-21 16:21:55.379047 
+0: [default0]:done with setup ...
+0: [default0]:training ...
+0: [default0]:Overwriting rerun_state_machine.current_iteration from -1 to 0...
+0: [default0]:[before the start of training step] datetime: 2026-05-21 16:21:55.452131 
+0: [default0]:/users/course_00206/lsaie-ss26-gipfelsturm-tommaso/gipfelsturm/Megatron-LM/megatron/core/pipeline_parallel/schedules.py:189: UserWarning: The AccumulateGrad node's stream does not match the stream of the node that produced the incoming gradient. This may incur unnecessary synchronization and break CUDA graph capture if the AccumulateGrad node's stream is the default stream. This mismatch is caused by an AccumulateGrad node created prior to the current iteration being kept alive. This can happen if the autograd graph is still being kept alive by tensors such as the loss, or if you are using DDP, which will stash a reference to the node. To resolve the mismatch, delete all references to the autograd graph or ensure that DDP initialization is performed under the same stream as subsequent forwards. If the mismatch is intentional, you can use torch.autograd.graph.set_warn_on_accumulate_grad_stream_mismatch(False) to suppress this warning. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/autograd
+0: /input_buffer.cpp:240.)
+0: [default0]:  Variable._execution_engine.run_backward(
+1: [default3]: [2026-05-21 16:22:01.862221] iteration        1/     150 | consumed samples:            8 | elapsed time per iteration (ms): 6410.0 | throughput per GPU (TFLOP/s/GPU): 63.3 | tokens/sec/GPU: 1278 | learning rate: 3.000000E-05 | global batch size:     8 | lm loss: 1.165580E+01 | loss scale: 1.0 | grad norm: 21.819 | number of skipped iterations:   0 | number of nan iterations:   0 |
+0: [default1]:[Rank 1] (after 1 iterations) memory (MB) | allocated: 23547.16 | max allocated: 53404.22 | reserved: 53436.00 | max reserved: 53436.00
+0: [default0]:/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+0: [default0]:  return func(*args, **kwargs)
+0: [default0]:Number of parameters in transformer block in billions:  6.98
+0: [default0]:Number of parameters in embedding layers in billions: 0.41
+0: [default0]:Total number of parameters in billions: 7.39
+0: [default0]:Number of parameters in most loaded shard in billions: 3.6964
+0: [default0]:compute_activation_memory_without_sp
+0: [default0]:Activation memory footprint per transformer layer (precise, without SP): 1408.0 MB
+0: [default0]:Theoretical memory footprints: weight and optimizer=31726.14 MB, activation=48337.93 MB, total=80064.07 MB
+0: [default0]:
+0: [default0]:[Rank 0] (after 1 iterations) memory (MB) | allocated: 23547.16 | max allocated: 53404.22 | reserved: 53436.00 | max reserved: 53436.00
+1: [default3]: [2026-05-21 16:22:02.961194] iteration        2/     150 | consumed samples:           16 | elapsed time per iteration (ms): 3754.1 | throughput per GPU (TFLOP/s/GPU): 108.1 | tokens/sec/GPU: 2182 | learning rate: 6.000000E-05 | global batch size:     8 | lm loss: 1.166212E+01 | loss scale: 1.0 | grad norm: 23.362 | number of skipped iterations:   0 | number of nan iterations:   0 |
+0: [default1]:[Rank 1] (after 2 iterations) memory (MB) | allocated: 23547.16 | max allocated: 62594.36 | reserved: 62698.00 | max reserved: 62698.00
+0: [default0]:Number of parameters in transformer block in billions:  6.98
+0: [default0]:Number of parameters in embedding layers in billions: 0.41
+0: [default0]:Total number of parameters in billions: 7.39
+0: [default0]:Number of parameters in most loaded shard in billions: 3.6964
+0: [default0]:compute_activation_memory_without_sp
+0: [default0]:Activation memory footprint per transformer layer (precise, without SP): 1408.0 MB
+0: [default0]:Theoretical memory footprints: weight and optimizer=31726.14 MB, activation=48337.93 MB, total=80064.07 MB
+0: [default0]:
+0: [default0]:[Rank 0] (after 2 iterations) memory (MB) | allocated: 23547.16 | max allocated: 62594.36 | reserved: 62698.00 | max reserved: 62698.00
+1: [default3]: [2026-05-21 16:22:04.014740] iteration        3/     150 | consumed samples:           24 | elapsed time per iteration (ms): 1053.4 | throughput per GPU (TFLOP/s/GPU): 385.4 | tokens/sec/GPU: 7777 | learning rate: 9.000000E-05 | global batch size:     8 | lm loss: 1.389413E+01 | loss scale: 1.0 | grad norm: 337.299 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:05.075395] iteration        4/     150 | consumed samples:           32 | elapsed time per iteration (ms): 1060.5 | throughput per GPU (TFLOP/s/GPU): 382.8 | tokens/sec/GPU: 7725 | learning rate: 1.200000E-04 | global batch size:     8 | lm loss: 1.463149E+01 | loss scale: 1.0 | grad norm: 361.244 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:06.126171] iteration        5/     150 | consumed samples:           40 | elapsed time per iteration (ms): 1050.6 | throughput per GPU (TFLOP/s/GPU): 386.4 | tokens/sec/GPU: 7798 | learning rate: 1.500000E-04 | global batch size:     8 | lm loss: 1.434200E+01 | loss scale: 1.0 | grad norm: 33.951 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:07.174016] iteration        6/     150 | consumed samples:           48 | elapsed time per iteration (ms): 1047.5 | throughput per GPU (TFLOP/s/GPU): 387.6 | tokens/sec/GPU: 7820 | learning rate: 1.800000E-04 | global batch size:     8 | lm loss: 2.397378E+01 | loss scale: 1.0 | grad norm: 115.814 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:08.215989] iteration        7/     150 | consumed samples:           56 | elapsed time per iteration (ms): 1041.7 | throughput per GPU (TFLOP/s/GPU): 389.7 | tokens/sec/GPU: 7864 | learning rate: 2.100000E-04 | global batch size:     8 | lm loss: 2.079662E+01 | loss scale: 1.0 | grad norm: 56.645 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:09.255419] iteration        8/     150 | consumed samples:           64 | elapsed time per iteration (ms): 1039.3 | throughput per GPU (TFLOP/s/GPU): 390.6 | tokens/sec/GPU: 7882 | learning rate: 2.400000E-04 | global batch size:     8 | lm loss: 1.998822E+01 | loss scale: 1.0 | grad norm: 82.152 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:10.296769] iteration        9/     150 | consumed samples:           72 | elapsed time per iteration (ms): 1041.1 | throughput per GPU (TFLOP/s/GPU): 389.9 | tokens/sec/GPU: 7868 | learning rate: 2.700000E-04 | global batch size:     8 | lm loss: 1.362413E+01 | loss scale: 1.0 | grad norm: 23.590 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:11.345294] iteration       10/     150 | consumed samples:           80 | elapsed time per iteration (ms): 1048.3 | throughput per GPU (TFLOP/s/GPU): 387.3 | tokens/sec/GPU: 7815 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 1.320719E+01 | loss scale: 1.0 | grad norm: 34.747 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:12.395791] iteration       11/     150 | consumed samples:           88 | elapsed time per iteration (ms): 1050.3 | throughput per GPU (TFLOP/s/GPU): 386.5 | tokens/sec/GPU: 7800 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 1.293058E+01 | loss scale: 1.0 | grad norm: 8.136 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:13.436629] iteration       12/     150 | consumed samples:           96 | elapsed time per iteration (ms): 1040.6 | throughput per GPU (TFLOP/s/GPU): 390.1 | tokens/sec/GPU: 7872 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 1.233805E+01 | loss scale: 1.0 | grad norm: 5.718 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:14.476842] iteration       13/     150 | consumed samples:          104 | elapsed time per iteration (ms): 1040.0 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 1.129661E+01 | loss scale: 1.0 | grad norm: 6.372 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:15.518055] iteration       14/     150 | consumed samples:          112 | elapsed time per iteration (ms): 1040.9 | throughput per GPU (TFLOP/s/GPU): 390.0 | tokens/sec/GPU: 7870 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 9.894780E+00 | loss scale: 1.0 | grad norm: 5.110 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:16.555841] iteration       15/     150 | consumed samples:          120 | elapsed time per iteration (ms): 1037.7 | throughput per GPU (TFLOP/s/GPU): 391.2 | tokens/sec/GPU: 7895 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 9.717525E+00 | loss scale: 1.0 | grad norm: 22.943 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:17.597044] iteration       16/     150 | consumed samples:          128 | elapsed time per iteration (ms): 1040.9 | throughput per GPU (TFLOP/s/GPU): 390.0 | tokens/sec/GPU: 7870 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.938511E+00 | loss scale: 1.0 | grad norm: 10.611 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:18.636599] iteration       17/     150 | consumed samples:          136 | elapsed time per iteration (ms): 1039.5 | throughput per GPU (TFLOP/s/GPU): 390.6 | tokens/sec/GPU: 7881 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.840015E+00 | loss scale: 1.0 | grad norm: 6.979 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:19.674438] iteration       18/     150 | consumed samples:          144 | elapsed time per iteration (ms): 1037.6 | throughput per GPU (TFLOP/s/GPU): 391.3 | tokens/sec/GPU: 7895 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 9.299088E+00 | loss scale: 1.0 | grad norm: 38.994 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:20.714545] iteration       19/     150 | consumed samples:          152 | elapsed time per iteration (ms): 1040.1 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7876 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.777115E+00 | loss scale: 1.0 | grad norm: 22.961 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:21.755700] iteration       20/     150 | consumed samples:          160 | elapsed time per iteration (ms): 1041.0 | throughput per GPU (TFLOP/s/GPU): 390.0 | tokens/sec/GPU: 7869 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.325742E+00 | loss scale: 1.0 | grad norm: 7.887 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:22.796246] iteration       21/     150 | consumed samples:          168 | elapsed time per iteration (ms): 1040.2 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7875 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.622431E+00 | loss scale: 1.0 | grad norm: 14.666 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:23.836245] iteration       22/     150 | consumed samples:          176 | elapsed time per iteration (ms): 1039.7 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7879 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.250853E+00 | loss scale: 1.0 | grad norm: 4.862 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:24.875472] iteration       23/     150 | consumed samples:          184 | elapsed time per iteration (ms): 1039.1 | throughput per GPU (TFLOP/s/GPU): 390.7 | tokens/sec/GPU: 7884 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.182919E+00 | loss scale: 1.0 | grad norm: 4.882 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:25.916729] iteration       24/     150 | consumed samples:          192 | elapsed time per iteration (ms): 1041.0 | throughput per GPU (TFLOP/s/GPU): 390.0 | tokens/sec/GPU: 7869 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.370444E+00 | loss scale: 1.0 | grad norm: 16.483 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:26.955610] iteration       25/     150 | consumed samples:          200 | elapsed time per iteration (ms): 1038.7 | throughput per GPU (TFLOP/s/GPU): 390.8 | tokens/sec/GPU: 7887 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.966900E+00 | loss scale: 1.0 | grad norm: 9.189 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:27.995864] iteration       26/     150 | consumed samples:          208 | elapsed time per iteration (ms): 1039.9 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.201601E+00 | loss scale: 1.0 | grad norm: 11.243 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:29.035688] iteration       27/     150 | consumed samples:          216 | elapsed time per iteration (ms): 1039.8 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7878 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.628911E+00 | loss scale: 1.0 | grad norm: 4.981 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:30.075873] iteration       28/     150 | consumed samples:          224 | elapsed time per iteration (ms): 1040.0 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.879639E+00 | loss scale: 1.0 | grad norm: 6.442 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:31.116005] iteration       29/     150 | consumed samples:          232 | elapsed time per iteration (ms): 1039.9 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7878 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.101903E+00 | loss scale: 1.0 | grad norm: 5.024 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:32.158816] iteration       30/     150 | consumed samples:          240 | elapsed time per iteration (ms): 1041.2 | throughput per GPU (TFLOP/s/GPU): 389.9 | tokens/sec/GPU: 7868 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.893077E+00 | loss scale: 1.0 | grad norm: 3.932 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:33.196872] iteration       31/     150 | consumed samples:          248 | elapsed time per iteration (ms): 1037.9 | throughput per GPU (TFLOP/s/GPU): 391.1 | tokens/sec/GPU: 7893 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.856529E+00 | loss scale: 1.0 | grad norm: 3.257 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:34.235347] iteration       32/     150 | consumed samples:          256 | elapsed time per iteration (ms): 1038.2 | throughput per GPU (TFLOP/s/GPU): 391.0 | tokens/sec/GPU: 7890 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.094777E+00 | loss scale: 1.0 | grad norm: 3.966 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:35.275163] iteration       33/     150 | consumed samples:          264 | elapsed time per iteration (ms): 1039.6 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7880 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.705392E+00 | loss scale: 1.0 | grad norm: 3.954 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:36.315464] iteration       34/     150 | consumed samples:          272 | elapsed time per iteration (ms): 1040.0 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.800447E+00 | loss scale: 1.0 | grad norm: 3.016 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:37.355259] iteration       35/     150 | consumed samples:          280 | elapsed time per iteration (ms): 1039.7 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7880 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.955561E+00 | loss scale: 1.0 | grad norm: 3.017 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:38.395585] iteration       36/     150 | consumed samples:          288 | elapsed time per iteration (ms): 1040.2 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7875 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.967060E+00 | loss scale: 1.0 | grad norm: 3.918 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:39.435354] iteration       37/     150 | consumed samples:          296 | elapsed time per iteration (ms): 1039.5 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7881 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.713442E+00 | loss scale: 1.0 | grad norm: 2.733 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:40.475548] iteration       38/     150 | consumed samples:          304 | elapsed time per iteration (ms): 1039.9 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.685471E+00 | loss scale: 1.0 | grad norm: 2.905 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:41.515163] iteration       39/     150 | consumed samples:          312 | elapsed time per iteration (ms): 1039.5 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7881 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.860269E+00 | loss scale: 1.0 | grad norm: 2.402 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:42.555680] iteration       40/     150 | consumed samples:          320 | elapsed time per iteration (ms): 1040.2 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7876 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.866244E+00 | loss scale: 1.0 | grad norm: 3.481 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:43.595203] iteration       41/     150 | consumed samples:          328 | elapsed time per iteration (ms): 1039.3 | throughput per GPU (TFLOP/s/GPU): 390.6 | tokens/sec/GPU: 7882 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.701783E+00 | loss scale: 1.0 | grad norm: 3.399 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:44.635315] iteration       42/     150 | consumed samples:          336 | elapsed time per iteration (ms): 1039.9 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.668640E+00 | loss scale: 1.0 | grad norm: 2.529 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:45.675147] iteration       43/     150 | consumed samples:          344 | elapsed time per iteration (ms): 1039.7 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7879 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.239150E+00 | loss scale: 1.0 | grad norm: 2.503 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:46.715824] iteration       44/     150 | consumed samples:          352 | elapsed time per iteration (ms): 1040.4 | throughput per GPU (TFLOP/s/GPU): 390.2 | tokens/sec/GPU: 7874 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.436303E+00 | loss scale: 1.0 | grad norm: 2.630 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:47.755524] iteration       45/     150 | consumed samples:          360 | elapsed time per iteration (ms): 1039.5 | throughput per GPU (TFLOP/s/GPU): 390.6 | tokens/sec/GPU: 7881 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.845394E+00 | loss scale: 1.0 | grad norm: 1.908 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:48.795352] iteration       46/     150 | consumed samples:          368 | elapsed time per iteration (ms): 1039.5 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7880 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.787899E+00 | loss scale: 1.0 | grad norm: 2.314 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:49.835141] iteration       47/     150 | consumed samples:          376 | elapsed time per iteration (ms): 1039.7 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7879 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.727154E+00 | loss scale: 1.0 | grad norm: 2.241 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:50.875978] iteration       48/     150 | consumed samples:          384 | elapsed time per iteration (ms): 1040.6 | throughput per GPU (TFLOP/s/GPU): 390.1 | tokens/sec/GPU: 7872 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.689946E+00 | loss scale: 1.0 | grad norm: 1.859 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:51.916228] iteration       49/     150 | consumed samples:          392 | elapsed time per iteration (ms): 1040.0 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7877 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.750424E+00 | loss scale: 1.0 | grad norm: 1.946 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:52.956298] iteration       50/     150 | consumed samples:          400 | elapsed time per iteration (ms): 1039.8 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7878 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.751310E+00 | loss scale: 1.0 | grad norm: 3.722 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:53.996616] iteration       51/     150 | consumed samples:          408 | elapsed time per iteration (ms): 1040.3 | throughput per GPU (TFLOP/s/GPU): 390.3 | tokens/sec/GPU: 7875 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.754689E+00 | loss scale: 1.0 | grad norm: 3.285 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:55.035617] iteration       52/     150 | consumed samples:          416 | elapsed time per iteration (ms): 1038.7 | throughput per GPU (TFLOP/s/GPU): 390.8 | tokens/sec/GPU: 7887 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.515505E+00 | loss scale: 1.0 | grad norm: 2.569 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:56.075440] iteration       53/     150 | consumed samples:          424 | elapsed time per iteration (ms): 1039.6 | throughput per GPU (TFLOP/s/GPU): 390.5 | tokens/sec/GPU: 7880 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.877813E+00 | loss scale: 1.0 | grad norm: 2.395 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:57.114683] iteration       54/     150 | consumed samples:          432 | elapsed time per iteration (ms): 1039.1 | throughput per GPU (TFLOP/s/GPU): 390.7 | tokens/sec/GPU: 7884 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.698745E+00 | loss scale: 1.0 | grad norm: 2.548 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:58.155697] iteration       55/     150 | consumed samples:          440 | elapsed time per iteration (ms): 1040.8 | throughput per GPU (TFLOP/s/GPU): 390.1 | tokens/sec/GPU: 7871 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.773278E+00 | loss scale: 1.0 | grad norm: 2.212 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:22:59.196988] iteration       56/     150 | consumed samples:          448 | elapsed time per iteration (ms): 1041.0 | throughput per GPU (TFLOP/s/GPU): 390.0 | tokens/sec/GPU: 7869 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.855175E+00 | loss scale: 1.0 | grad norm: 2.977 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:00.244717] iteration       57/     150 | consumed samples:          456 | elapsed time per iteration (ms): 1047.6 | throughput per GPU (TFLOP/s/GPU): 387.5 | tokens/sec/GPU: 7820 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.879245E+00 | loss scale: 1.0 | grad norm: 2.440 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:01.294291] iteration       58/     150 | consumed samples:          464 | elapsed time per iteration (ms): 1049.4 | throughput per GPU (TFLOP/s/GPU): 386.9 | tokens/sec/GPU: 7806 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.557643E+00 | loss scale: 1.0 | grad norm: 113.566 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:02.335246] iteration       59/     150 | consumed samples:          472 | elapsed time per iteration (ms): 1040.8 | throughput per GPU (TFLOP/s/GPU): 390.1 | tokens/sec/GPU: 7871 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.812170E+00 | loss scale: 1.0 | grad norm: 5.529 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:03.375284] iteration       60/     150 | consumed samples:          480 | elapsed time per iteration (ms): 1039.9 | throughput per GPU (TFLOP/s/GPU): 390.4 | tokens/sec/GPU: 7878 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.877108E+00 | loss scale: 1.0 | grad norm: 4.224 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:04.416970] iteration       61/     150 | consumed samples:          488 | elapsed time per iteration (ms): 1041.4 | throughput per GPU (TFLOP/s/GPU): 389.8 | tokens/sec/GPU: 7866 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.741751E+00 | loss scale: 1.0 | grad norm: 2.217 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:05.465872] iteration       62/     150 | consumed samples:          496 | elapsed time per iteration (ms): 1048.2 | throughput per GPU (TFLOP/s/GPU): 387.3 | tokens/sec/GPU: 7815 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.675693E+00 | loss scale: 1.0 | grad norm: 2.003 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:06.514637] iteration       63/     150 | consumed samples:          504 | elapsed time per iteration (ms): 1048.5 | throughput per GPU (TFLOP/s/GPU): 387.2 | tokens/sec/GPU: 7813 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.519227E+00 | loss scale: 1.0 | grad norm: 5.865 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:07.564346] iteration       64/     150 | consumed samples:          512 | elapsed time per iteration (ms): 1049.2 | throughput per GPU (TFLOP/s/GPU): 386.9 | tokens/sec/GPU: 7808 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.495901E+00 | loss scale: 1.0 | grad norm: 5.301 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:08.613982] iteration       65/     150 | consumed samples:          520 | elapsed time per iteration (ms): 1049.5 | throughput per GPU (TFLOP/s/GPU): 386.8 | tokens/sec/GPU: 7806 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.590969E+00 | loss scale: 1.0 | grad norm: 2.470 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:09.656609] iteration       66/     150 | consumed samples:          528 | elapsed time per iteration (ms): 1042.3 | throughput per GPU (TFLOP/s/GPU): 389.5 | tokens/sec/GPU: 7859 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.640809E+00 | loss scale: 1.0 | grad norm: 3.325 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:10.705495] iteration       67/     150 | consumed samples:          536 | elapsed time per iteration (ms): 1048.7 | throughput per GPU (TFLOP/s/GPU): 387.1 | tokens/sec/GPU: 7811 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 8.022071E+00 | loss scale: 1.0 | grad norm: 3.511 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:11.753919] iteration       68/     150 | consumed samples:          544 | elapsed time per iteration (ms): 1047.9 | throughput per GPU (TFLOP/s/GPU): 387.4 | tokens/sec/GPU: 7817 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.573058E+00 | loss scale: 1.0 | grad norm: 2.375 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:12.795646] iteration       69/     150 | consumed samples:          552 | elapsed time per iteration (ms): 1041.4 | throughput per GPU (TFLOP/s/GPU): 389.8 | tokens/sec/GPU: 7866 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.668592E+00 | loss scale: 1.0 | grad norm: 1.618 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:13.838632] iteration       70/     150 | consumed samples:          560 | elapsed time per iteration (ms): 1042.7 | throughput per GPU (TFLOP/s/GPU): 389.3 | tokens/sec/GPU: 7856 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.432087E+00 | loss scale: 1.0 | grad norm: 4.114 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:14.887252] iteration       71/     150 | consumed samples:          568 | elapsed time per iteration (ms): 1048.4 | throughput per GPU (TFLOP/s/GPU): 387.2 | tokens/sec/GPU: 7814 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.453847E+00 | loss scale: 1.0 | grad norm: 3.589 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:15.934184] iteration       72/     150 | consumed samples:          576 | elapsed time per iteration (ms): 1046.4 | throughput per GPU (TFLOP/s/GPU): 388.0 | tokens/sec/GPU: 7829 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.671157E+00 | loss scale: 1.0 | grad norm: 2.134 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:16.985558] iteration       73/     150 | consumed samples:          584 | elapsed time per iteration (ms): 1051.0 | throughput per GPU (TFLOP/s/GPU): 386.3 | tokens/sec/GPU: 7795 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.334541E+00 | loss scale: 1.0 | grad norm: 2.120 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:18.034032] iteration       74/     150 | consumed samples:          592 | elapsed time per iteration (ms): 1048.3 | throughput per GPU (TFLOP/s/GPU): 387.3 | tokens/sec/GPU: 7814 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.551441E+00 | loss scale: 1.0 | grad norm: 2.234 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:19.085768] iteration       75/     150 | consumed samples:          600 | elapsed time per iteration (ms): 1051.5 | throughput per GPU (TFLOP/s/GPU): 386.1 | tokens/sec/GPU: 7791 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.540770E+00 | loss scale: 1.0 | grad norm: 1.902 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:20.134300] iteration       76/     150 | consumed samples:          608 | elapsed time per iteration (ms): 1048.3 | throughput per GPU (TFLOP/s/GPU): 387.3 | tokens/sec/GPU: 7814 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.305041E+00 | loss scale: 1.0 | grad norm: 2.008 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:21.185894] iteration       77/     150 | consumed samples:          616 | elapsed time per iteration (ms): 1051.3 | throughput per GPU (TFLOP/s/GPU): 386.2 | tokens/sec/GPU: 7792 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.617129E+00 | loss scale: 1.0 | grad norm: 2.469 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:22.233649] iteration       78/     150 | consumed samples:          624 | elapsed time per iteration (ms): 1047.6 | throughput per GPU (TFLOP/s/GPU): 387.5 | tokens/sec/GPU: 7820 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.359088E+00 | loss scale: 1.0 | grad norm: 1.935 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:23.286144] iteration       79/     150 | consumed samples:          632 | elapsed time per iteration (ms): 1052.2 | throughput per GPU (TFLOP/s/GPU): 385.8 | tokens/sec/GPU: 7785 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.371826E+00 | loss scale: 1.0 | grad norm: 2.743 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:24.332327] iteration       80/     150 | consumed samples:          640 | elapsed time per iteration (ms): 1046.1 | throughput per GPU (TFLOP/s/GPU): 388.1 | tokens/sec/GPU: 7831 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.489175E+00 | loss scale: 1.0 | grad norm: 2.129 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:25.383198] iteration       81/     150 | consumed samples:          648 | elapsed time per iteration (ms): 1050.8 | throughput per GPU (TFLOP/s/GPU): 386.4 | tokens/sec/GPU: 7796 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.536523E+00 | loss scale: 1.0 | grad norm: 2.800 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:26.431664] iteration       82/     150 | consumed samples:          656 | elapsed time per iteration (ms): 1048.2 | throughput per GPU (TFLOP/s/GPU): 387.3 | tokens/sec/GPU: 7815 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.231252E+00 | loss scale: 1.0 | grad norm: 1.968 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:27.483567] iteration       83/     150 | consumed samples:          664 | elapsed time per iteration (ms): 1051.7 | throughput per GPU (TFLOP/s/GPU): 386.0 | tokens/sec/GPU: 7789 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.461670E+00 | loss scale: 1.0 | grad norm: 2.241 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:28.533154] iteration       84/     150 | consumed samples:          672 | elapsed time per iteration (ms): 1049.4 | throughput per GPU (TFLOP/s/GPU): 386.9 | tokens/sec/GPU: 7807 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.630360E+00 | loss scale: 1.0 | grad norm: 2.304 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:29.588819] iteration       85/     150 | consumed samples:          680 | elapsed time per iteration (ms): 1055.6 | throughput per GPU (TFLOP/s/GPU): 384.6 | tokens/sec/GPU: 7761 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.381149E+00 | loss scale: 1.0 | grad norm: 2.179 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:30.643435] iteration       86/     150 | consumed samples:          688 | elapsed time per iteration (ms): 1054.3 | throughput per GPU (TFLOP/s/GPU): 385.1 | tokens/sec/GPU: 7770 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.353521E+00 | loss scale: 1.0 | grad norm: 2.818 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:31.692799] iteration       87/     150 | consumed samples:          696 | elapsed time per iteration (ms): 1049.2 | throughput per GPU (TFLOP/s/GPU): 386.9 | tokens/sec/GPU: 7808 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.334287E+00 | loss scale: 1.0 | grad norm: 1.956 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:32.744416] iteration       88/     150 | consumed samples:          704 | elapsed time per iteration (ms): 1051.4 | throughput per GPU (TFLOP/s/GPU): 386.1 | tokens/sec/GPU: 7791 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.107153E+00 | loss scale: 1.0 | grad norm: 2.855 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:33.792206] iteration       89/     150 | consumed samples:          712 | elapsed time per iteration (ms): 1047.6 | throughput per GPU (TFLOP/s/GPU): 387.5 | tokens/sec/GPU: 7820 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.804811E+00 | loss scale: 1.0 | grad norm: 2.574 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:34.851754] iteration       90/     150 | consumed samples:          720 | elapsed time per iteration (ms): 1059.4 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7733 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.455236E+00 | loss scale: 1.0 | grad norm: 3.612 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:35.903373] iteration       91/     150 | consumed samples:          728 | elapsed time per iteration (ms): 1051.5 | throughput per GPU (TFLOP/s/GPU): 386.1 | tokens/sec/GPU: 7791 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.160961E+00 | loss scale: 1.0 | grad norm: 2.362 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:36.952589] iteration       92/     150 | consumed samples:          736 | elapsed time per iteration (ms): 1049.1 | throughput per GPU (TFLOP/s/GPU): 387.0 | tokens/sec/GPU: 7809 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.368877E+00 | loss scale: 1.0 | grad norm: 2.572 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:38.011782] iteration       93/     150 | consumed samples:          744 | elapsed time per iteration (ms): 1058.9 | throughput per GPU (TFLOP/s/GPU): 383.4 | tokens/sec/GPU: 7736 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.541670E+00 | loss scale: 1.0 | grad norm: 2.498 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:39.066932] iteration       94/     150 | consumed samples:          752 | elapsed time per iteration (ms): 1054.9 | throughput per GPU (TFLOP/s/GPU): 384.9 | tokens/sec/GPU: 7766 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.310863E+00 | loss scale: 1.0 | grad norm: 1.902 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:40.122679] iteration       95/     150 | consumed samples:          760 | elapsed time per iteration (ms): 1055.6 | throughput per GPU (TFLOP/s/GPU): 384.6 | tokens/sec/GPU: 7761 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.503136E+00 | loss scale: 1.0 | grad norm: 3.784 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:41.174264] iteration       96/     150 | consumed samples:          768 | elapsed time per iteration (ms): 1051.4 | throughput per GPU (TFLOP/s/GPU): 386.1 | tokens/sec/GPU: 7792 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.407701E+00 | loss scale: 1.0 | grad norm: 2.031 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:42.231414] iteration       97/     150 | consumed samples:          776 | elapsed time per iteration (ms): 1056.9 | throughput per GPU (TFLOP/s/GPU): 384.1 | tokens/sec/GPU: 7751 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.207489E+00 | loss scale: 1.0 | grad norm: 2.249 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:43.290348] iteration       98/     150 | consumed samples:          784 | elapsed time per iteration (ms): 1058.7 | throughput per GPU (TFLOP/s/GPU): 383.5 | tokens/sec/GPU: 7738 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.271057E+00 | loss scale: 1.0 | grad norm: 1.740 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:44.343836] iteration       99/     150 | consumed samples:          792 | elapsed time per iteration (ms): 1053.2 | throughput per GPU (TFLOP/s/GPU): 385.5 | tokens/sec/GPU: 7778 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.352422E+00 | loss scale: 1.0 | grad norm: 5.184 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:45.393724] iteration      100/     150 | consumed samples:          800 | elapsed time per iteration (ms): 1049.5 | throughput per GPU (TFLOP/s/GPU): 386.8 | tokens/sec/GPU: 7806 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.965142E+00 | loss scale: 1.0 | grad norm: 2.145 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:46.452206] iteration      101/     150 | consumed samples:          808 | elapsed time per iteration (ms): 1057.8 | throughput per GPU (TFLOP/s/GPU): 383.8 | tokens/sec/GPU: 7745 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.339980E+00 | loss scale: 1.0 | grad norm: 2.383 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:47.509815] iteration      102/     150 | consumed samples:          816 | elapsed time per iteration (ms): 1056.8 | throughput per GPU (TFLOP/s/GPU): 384.1 | tokens/sec/GPU: 7751 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.134176E+00 | loss scale: 1.0 | grad norm: 2.402 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:48.565999] iteration      103/     150 | consumed samples:          824 | elapsed time per iteration (ms): 1056.1 | throughput per GPU (TFLOP/s/GPU): 384.4 | tokens/sec/GPU: 7757 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.719773E+00 | loss scale: 1.0 | grad norm: 2.950 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:49.628429] iteration      104/     150 | consumed samples:          832 | elapsed time per iteration (ms): 1062.1 | throughput per GPU (TFLOP/s/GPU): 382.2 | tokens/sec/GPU: 7713 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.314003E+00 | loss scale: 1.0 | grad norm: 3.076 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:50.684730] iteration      105/     150 | consumed samples:          840 | elapsed time per iteration (ms): 1056.2 | throughput per GPU (TFLOP/s/GPU): 384.4 | tokens/sec/GPU: 7756 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.227057E+00 | loss scale: 1.0 | grad norm: 2.088 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:51.735062] iteration      106/     150 | consumed samples:          848 | elapsed time per iteration (ms): 1050.1 | throughput per GPU (TFLOP/s/GPU): 386.6 | tokens/sec/GPU: 7801 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.937905E+00 | loss scale: 1.0 | grad norm: 2.575 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:52.791468] iteration      107/     150 | consumed samples:          856 | elapsed time per iteration (ms): 1056.2 | throughput per GPU (TFLOP/s/GPU): 384.4 | tokens/sec/GPU: 7756 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.172320E+00 | loss scale: 1.0 | grad norm: 2.142 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:53.850407] iteration      108/     150 | consumed samples:          864 | elapsed time per iteration (ms): 1058.7 | throughput per GPU (TFLOP/s/GPU): 383.5 | tokens/sec/GPU: 7738 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.045440E+00 | loss scale: 1.0 | grad norm: 2.200 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:54.907481] iteration      109/     150 | consumed samples:          872 | elapsed time per iteration (ms): 1056.9 | throughput per GPU (TFLOP/s/GPU): 384.1 | tokens/sec/GPU: 7751 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.104882E+00 | loss scale: 1.0 | grad norm: 2.379 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:55.967309] iteration      110/     150 | consumed samples:          880 | elapsed time per iteration (ms): 1059.6 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.212433E+00 | loss scale: 1.0 | grad norm: 3.068 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:57.024164] iteration      111/     150 | consumed samples:          888 | elapsed time per iteration (ms): 1056.5 | throughput per GPU (TFLOP/s/GPU): 384.2 | tokens/sec/GPU: 7754 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.371825E+00 | loss scale: 1.0 | grad norm: 2.796 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:58.083893] iteration      112/     150 | consumed samples:          896 | elapsed time per iteration (ms): 1059.6 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.081975E+00 | loss scale: 1.0 | grad norm: 2.335 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:23:59.142739] iteration      113/     150 | consumed samples:          904 | elapsed time per iteration (ms): 1058.7 | throughput per GPU (TFLOP/s/GPU): 383.5 | tokens/sec/GPU: 7738 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.060916E+00 | loss scale: 1.0 | grad norm: 2.705 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:00.194052] iteration      114/     150 | consumed samples:          912 | elapsed time per iteration (ms): 1051.1 | throughput per GPU (TFLOP/s/GPU): 386.2 | tokens/sec/GPU: 7794 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.944963E+00 | loss scale: 1.0 | grad norm: 2.456 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:01.251288] iteration      115/     150 | consumed samples:          920 | elapsed time per iteration (ms): 1056.9 | throughput per GPU (TFLOP/s/GPU): 384.1 | tokens/sec/GPU: 7751 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.909937E+00 | loss scale: 1.0 | grad norm: 3.274 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:02.311002] iteration      116/     150 | consumed samples:          928 | elapsed time per iteration (ms): 1059.6 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.193606E+00 | loss scale: 1.0 | grad norm: 2.226 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:03.370898] iteration      117/     150 | consumed samples:          936 | elapsed time per iteration (ms): 1059.6 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.212523E+00 | loss scale: 1.0 | grad norm: 2.612 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:04.431165] iteration      118/     150 | consumed samples:          944 | elapsed time per iteration (ms): 1060.0 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7728 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.210794E+00 | loss scale: 1.0 | grad norm: 1.884 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:05.490715] iteration      119/     150 | consumed samples:          952 | elapsed time per iteration (ms): 1059.3 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7733 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.870527E+00 | loss scale: 1.0 | grad norm: 3.457 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:06.551287] iteration      120/     150 | consumed samples:          960 | elapsed time per iteration (ms): 1060.3 | throughput per GPU (TFLOP/s/GPU): 382.9 | tokens/sec/GPU: 7726 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.122178E+00 | loss scale: 1.0 | grad norm: 2.479 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:07.611236] iteration      121/     150 | consumed samples:          968 | elapsed time per iteration (ms): 1059.7 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7730 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.790232E+00 | loss scale: 1.0 | grad norm: 2.078 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:08.670936] iteration      122/     150 | consumed samples:          976 | elapsed time per iteration (ms): 1059.6 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.805278E+00 | loss scale: 1.0 | grad norm: 3.834 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:09.730257] iteration      123/     150 | consumed samples:          984 | elapsed time per iteration (ms): 1059.1 | throughput per GPU (TFLOP/s/GPU): 383.3 | tokens/sec/GPU: 7735 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.094135E+00 | loss scale: 1.0 | grad norm: 2.865 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:10.790490] iteration      124/     150 | consumed samples:          992 | elapsed time per iteration (ms): 1059.9 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7729 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.219202E+00 | loss scale: 1.0 | grad norm: 2.049 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:11.850682] iteration      125/     150 | consumed samples:         1000 | elapsed time per iteration (ms): 1060.0 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7729 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.087554E+00 | loss scale: 1.0 | grad norm: 2.631 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:12.907826] iteration      126/     150 | consumed samples:         1008 | elapsed time per iteration (ms): 1056.8 | throughput per GPU (TFLOP/s/GPU): 384.1 | tokens/sec/GPU: 7751 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.084835E+00 | loss scale: 1.0 | grad norm: 2.350 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:13.969884] iteration      127/     150 | consumed samples:         1016 | elapsed time per iteration (ms): 1061.9 | throughput per GPU (TFLOP/s/GPU): 382.3 | tokens/sec/GPU: 7714 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.603519E+00 | loss scale: 1.0 | grad norm: 2.016 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:15.029799] iteration      128/     150 | consumed samples:         1024 | elapsed time per iteration (ms): 1059.5 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7732 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.867106E+00 | loss scale: 1.0 | grad norm: 3.465 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:16.090200] iteration      129/     150 | consumed samples:         1032 | elapsed time per iteration (ms): 1060.3 | throughput per GPU (TFLOP/s/GPU): 382.9 | tokens/sec/GPU: 7726 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.949613E+00 | loss scale: 1.0 | grad norm: 2.241 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:17.150897] iteration      130/     150 | consumed samples:         1040 | elapsed time per iteration (ms): 1060.5 | throughput per GPU (TFLOP/s/GPU): 382.8 | tokens/sec/GPU: 7724 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.961843E+00 | loss scale: 1.0 | grad norm: 2.015 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:18.209833] iteration      131/     150 | consumed samples:         1048 | elapsed time per iteration (ms): 1058.6 | throughput per GPU (TFLOP/s/GPU): 383.5 | tokens/sec/GPU: 7738 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.027632E+00 | loss scale: 1.0 | grad norm: 1.868 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:19.269937] iteration      132/     150 | consumed samples:         1056 | elapsed time per iteration (ms): 1059.9 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7729 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.817246E+00 | loss scale: 1.0 | grad norm: 2.782 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:20.330444] iteration      133/     150 | consumed samples:         1064 | elapsed time per iteration (ms): 1060.2 | throughput per GPU (TFLOP/s/GPU): 382.9 | tokens/sec/GPU: 7727 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.497460E+00 | loss scale: 1.0 | grad norm: 1.975 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:21.390663] iteration      134/     150 | consumed samples:         1072 | elapsed time per iteration (ms): 1059.9 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7729 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.928234E+00 | loss scale: 1.0 | grad norm: 1.694 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:22.449750] iteration      135/     150 | consumed samples:         1080 | elapsed time per iteration (ms): 1058.9 | throughput per GPU (TFLOP/s/GPU): 383.4 | tokens/sec/GPU: 7736 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.966034E+00 | loss scale: 1.0 | grad norm: 1.610 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:23.510192] iteration      136/     150 | consumed samples:         1088 | elapsed time per iteration (ms): 1060.1 | throughput per GPU (TFLOP/s/GPU): 382.9 | tokens/sec/GPU: 7727 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.932678E+00 | loss scale: 1.0 | grad norm: 5.507 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:24.569822] iteration      137/     150 | consumed samples:         1096 | elapsed time per iteration (ms): 1059.4 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7733 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.032818E+00 | loss scale: 1.0 | grad norm: 3.961 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:25.629853] iteration      138/     150 | consumed samples:         1104 | elapsed time per iteration (ms): 1059.8 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7730 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.712317E+00 | loss scale: 1.0 | grad norm: 3.597 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:26.690564] iteration      139/     150 | consumed samples:         1112 | elapsed time per iteration (ms): 1060.6 | throughput per GPU (TFLOP/s/GPU): 382.8 | tokens/sec/GPU: 7724 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.888452E+00 | loss scale: 1.0 | grad norm: 5.150 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:27.750530] iteration      140/     150 | consumed samples:         1120 | elapsed time per iteration (ms): 1059.7 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7730 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.919726E+00 | loss scale: 1.0 | grad norm: 4.060 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:28.810063] iteration      141/     150 | consumed samples:         1128 | elapsed time per iteration (ms): 1059.2 | throughput per GPU (TFLOP/s/GPU): 383.3 | tokens/sec/GPU: 7734 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 7.032766E+00 | loss scale: 1.0 | grad norm: 3.010 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:29.869861] iteration      142/     150 | consumed samples:         1136 | elapsed time per iteration (ms): 1059.7 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7731 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.822577E+00 | loss scale: 1.0 | grad norm: 2.612 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:30.929848] iteration      143/     150 | consumed samples:         1144 | elapsed time per iteration (ms): 1059.8 | throughput per GPU (TFLOP/s/GPU): 383.1 | tokens/sec/GPU: 7730 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.711730E+00 | loss scale: 1.0 | grad norm: 3.252 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:31.989197] iteration      144/     150 | consumed samples:         1152 | elapsed time per iteration (ms): 1059.1 | throughput per GPU (TFLOP/s/GPU): 383.3 | tokens/sec/GPU: 7735 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.793290E+00 | loss scale: 1.0 | grad norm: 4.851 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:33.049839] iteration      145/     150 | consumed samples:         1160 | elapsed time per iteration (ms): 1060.5 | throughput per GPU (TFLOP/s/GPU): 382.8 | tokens/sec/GPU: 7725 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.552702E+00 | loss scale: 1.0 | grad norm: 3.578 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:34.110135] iteration      146/     150 | consumed samples:         1168 | elapsed time per iteration (ms): 1060.1 | throughput per GPU (TFLOP/s/GPU): 383.0 | tokens/sec/GPU: 7728 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.289773E+00 | loss scale: 1.0 | grad norm: 2.985 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:35.169211] iteration      147/     150 | consumed samples:         1176 | elapsed time per iteration (ms): 1058.9 | throughput per GPU (TFLOP/s/GPU): 383.4 | tokens/sec/GPU: 7736 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.834016E+00 | loss scale: 1.0 | grad norm: 3.660 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:36.229908] iteration      148/     150 | consumed samples:         1184 | elapsed time per iteration (ms): 1060.5 | throughput per GPU (TFLOP/s/GPU): 382.8 | tokens/sec/GPU: 7725 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.787201E+00 | loss scale: 1.0 | grad norm: 3.165 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:37.288904] iteration      149/     150 | consumed samples:         1192 | elapsed time per iteration (ms): 1058.8 | throughput per GPU (TFLOP/s/GPU): 383.4 | tokens/sec/GPU: 7737 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.359676E+00 | loss scale: 1.0 | grad norm: 2.038 | number of skipped iterations:   0 | number of nan iterations:   0 |
+1: [default3]: [2026-05-21 16:24:38.348451] iteration      150/     150 | consumed samples:         1200 | elapsed time per iteration (ms): 1059.3 | throughput per GPU (TFLOP/s/GPU): 383.2 | tokens/sec/GPU: 7733 | learning rate: 3.000000E-04 | global batch size:     8 | lm loss: 6.947847E+00 | loss scale: 1.0 | grad norm: 2.567 | number of skipped iterations:   0 | number of nan iterations:   0 |
+0: [default0]:[after training is done] datetime: 2026-05-21 16:24:38.967191 
+1: [default3]:wandb: updating run metadata
+0: [default0]:[rank0]:[W521 16:24:39.324484572 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+1: [default2]:[rank6]:[W521 16:24:39.775613289 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+0: [default1]:[rank1]:[W521 16:24:40.724915935 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+1: [default0]:[rank4]:[W521 16:24:40.218223152 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+0: [default2]:[rank2]:[W521 16:24:40.892956761 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+1: [default3]:wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+0: [default3]:[rank3]:[W521 16:24:40.978239153 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+1: [default3]:wandb: uploading history steps 148-149, summary, console lines 164-164
+1: [default1]:[rank5]:[W521 16:24:41.124771660 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+1: [default3]:wandb: 
+1: [default3]:wandb: Run history:
+1: [default3]:wandb:             batch-size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+1: [default3]:wandb:              grad-norm ▁▁▂▂▁▁▁▁▁▁▁▁▁▁█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+1: [default3]:wandb:         iteration-time █▄▅▁▁▂▂▁▂▂▁▂▂▂▂▅▂▂▄▄▄▅▅▆▄▇▆▅▇▇█▇█▇██▇███
+1: [default3]:wandb:          learning-rate ▁▂▄▆████████████████████████████████████
+1: [default3]:wandb:                lm loss ▄▅▅█▄▂▂▂▂▂▂▁▂▂▂▂▁▂▁▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+1: [default3]:wandb:             loss-scale ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+1: [default3]:wandb:       samples vs steps ▁▁▁▂▂▂▂▂▂▂▂▃▃▃▃▃▃▃▃▄▄▅▅▅▅▅▅▅▅▆▆▇▇▇▇▇████
+1: [default3]:wandb:             throughput ▄▄▅▇▇█▇██████████▅▇▅▅▇▇▆▄▅▃▄▂▃▂▂▂▁▂▂▂▁▂▂
+1: [default3]:wandb: tokens-per-sec-per-gpu ▁██�
+1: �████████████████████████████████████
+1: [default3]:wandb:             world-size ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+1: [default3]:wandb: 
+1: [default3]:wandb: Run summary:
+1: [default3]:wandb:             batch-size 8
+1: [default3]:wandb:              grad-norm 2.56708
+1: [default3]:wandb:         iteration-time 1.05931
+1: [default3]:wandb:          learning-rate 0.0003
+1: [default3]:wandb:                lm loss 6.94785
+1: [default3]:wandb:             loss-scale 1
+1: [default3]:wandb:       samples vs steps 1200
+1: [default3]:wandb:             throughput 383.24591
+1: [default3]:wandb: tokens-per-sec-per-gpu 7733.31178
+1: [default3]:wandb:             world-size 8
+1: [default3]:wandb: 
+1: [default3]:wandb: 🚀 View run wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused-2336261 at: https://wandb.ai/cler/gipfelsturm-week7/runs/mzrhgi5h
+1: [default3]:wandb: ⭐️ View project at: https://wandb.ai/cler/gipfelsturm-week7
+1: [default3]:wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+1: [default3]:wandb: Find logs at: /iopsstor/scratch/cscs/course_00206/gipfelsturm/week7/wk7-8b-stage4-confirm-tp2-2n-n2-tp2-pp1-dp4-s8192-mbs2-gbs8-fused/wandb/wandb/run-20260521_162136-mzrhgi5h/logs
+1: [default3]:[rank7]:[W521 16:24:43.407190507 ProcessGroupNCCL.cpp:1565] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+END TIME: Thu May 21 16:24:47 CEST 2026

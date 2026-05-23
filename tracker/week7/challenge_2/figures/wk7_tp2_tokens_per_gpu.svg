@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img">
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #1f2933; }
+.title { font-size: 22px; font-weight: 700; }
+.subtitle { font-size: 13px; fill: #64748b; }
+.axis-label { font-size: 13px; font-weight: 600; fill: #2f3542; }
+.tick { font-size: 12px; fill: #64748b; }
+.legend { font-size: 12px; fill: #1f2933; }
+.note { font-size: 11px; fill: #64748b; }
+</style>
+<text x="100.00" y="42.00" text-anchor="start" class="title">TP2 scaling keeps per-GPU throughput high</text>
+<text x="100.00" y="66.00" text-anchor="start" class="subtitle">8B GPT, seq=8192, fused attention, TE, bf16, distributed optimizer, real-data loader with num_workers=4.</text>
+<rect x="100.00" y="105.00" width="820.00" height="450.00" fill="#ffffff" stroke="#d9dee7" />
+<line x1="100.00" y1="555.00" x2="920.00" y2="555.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="559.00" text-anchor="end" class="tick">7,200</text>
+<line x1="100.00" y1="465.00" x2="920.00" y2="465.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="469.00" text-anchor="end" class="tick">7,400</text>
+<line x1="100.00" y1="375.00" x2="920.00" y2="375.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="379.00" text-anchor="end" class="tick">7,600</text>
+<line x1="100.00" y1="285.00" x2="920.00" y2="285.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="289.00" text-anchor="end" class="tick">7,800</text>
+<line x1="100.00" y1="195.00" x2="920.00" y2="195.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="199.00" text-anchor="end" class="tick">8,000</text>
+<line x1="100.00" y1="105.00" x2="920.00" y2="105.00" stroke="#d9dee7" stroke-width="1" />
+<text x="90.00" y="109.00" text-anchor="end" class="tick">8,200</text>
+<line x1="100.00" y1="555.00" x2="100.00" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="100.00" y="578.00" text-anchor="middle" class="tick">4</text>
+<line x1="373.33" y1="555.00" x2="373.33" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="373.33" y="578.00" text-anchor="middle" class="tick">8</text>
+<line x1="646.67" y1="555.00" x2="646.67" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="646.67" y="578.00" text-anchor="middle" class="tick">16</text>
+<line x1="920.00" y1="555.00" x2="920.00" y2="561.00" stroke="#2f3542" stroke-width="1" />
+<text x="920.00" y="578.00" text-anchor="middle" class="tick">32</text>
+<line x1="100.00" y1="555.00" x2="920.00" y2="555.00" stroke="#2f3542" stroke-width="1.2" />
+<line x1="100.00" y1="105.00" x2="100.00" y2="555.00" stroke="#2f3542" stroke-width="1.2" />
+<text x="510.00" y="607.00" text-anchor="middle" class="axis-label">GPUs (world size, log2 spacing)</text>
+<text x="24.00" y="330.00" text-anchor="middle" class="axis-label" transform="rotate(-90 24.00 330.00)">tokens/sec/GPU</text>
+<line x1="100.00" y1="445.64" x2="920.00" y2="445.64" stroke="#c43d3d" stroke-width="1.2" stroke-dasharray="4 4" />
+<text x="930.00" y="449.64" text-anchor="start" class="note">baseline 7443</text>
+<polyline points="93.00,287.48 366.33,272.37 639.67,295.54 913.00,343.28" fill="none" stroke="#666666" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" />
+<line x1="93.00" y1="316.50" x2="93.00" y2="253.95" stroke="#666666" stroke-width="1.4" />
+<line x1="88.00" y1="316.50" x2="98.00" y2="316.50" stroke="#666666" stroke-width="1.4" />
+<line x1="88.00" y1="253.95" x2="98.00" y2="253.95" stroke="#666666" stroke-width="1.4" />
+<circle cx="93.00" cy="287.48" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<line x1="366.33" y1="309.30" x2="366.33" y2="247.20" stroke="#666666" stroke-width="1.4" />
+<line x1="361.33" y1="309.30" x2="371.33" y2="309.30" stroke="#666666" stroke-width="1.4" />
+<line x1="361.33" y1="247.20" x2="371.33" y2="247.20" stroke="#666666" stroke-width="1.4" />
+<circle cx="366.33" cy="272.37" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<line x1="639.67" y1="317.85" x2="639.67" y2="274.65" stroke="#666666" stroke-width="1.4" />
+<line x1="634.67" y1="317.85" x2="644.67" y2="317.85" stroke="#666666" stroke-width="1.4" />
+<line x1="634.67" y1="274.65" x2="644.67" y2="274.65" stroke="#666666" stroke-width="1.4" />
+<circle cx="639.67" cy="295.54" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<line x1="913.00" y1="370.50" x2="913.00" y2="321.90" stroke="#666666" stroke-width="1.4" />
+<line x1="908.00" y1="370.50" x2="918.00" y2="370.50" stroke="#666666" stroke-width="1.4" />
+<line x1="908.00" y1="321.90" x2="918.00" y2="321.90" stroke="#666666" stroke-width="1.4" />
+<circle cx="913.00" cy="343.28" r="4.50" fill="#666666" stroke="white" stroke-width="1.5" />
+<polyline points="100.00,274.03 373.33,288.15 646.67,339.17 920.00,317.94" fill="none" stroke="#1f77b4" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="100.00" y1="309.30" x2="100.00" y2="248.10" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="95.00" y1="309.30" x2="105.00" y2="309.30" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="95.00" y1="248.10" x2="105.00" y2="248.10" stroke="#1f77b4" stroke-width="1.4" />
+<circle cx="100.00" cy="274.03" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<line x1="373.33" y1="316.95" x2="373.33" y2="249.45" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="368.33" y1="316.95" x2="378.33" y2="316.95" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="368.33" y1="249.45" x2="378.33" y2="249.45" stroke="#1f77b4" stroke-width="1.4" />
+<circle cx="373.33" cy="288.15" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<line x1="646.67" y1="360.60" x2="646.67" y2="311.10" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="641.67" y1="360.60" x2="651.67" y2="360.60" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="641.67" y1="311.10" x2="651.67" y2="311.10" stroke="#1f77b4" stroke-width="1.4" />
+<circle cx="646.67" cy="339.17" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<line x1="920.00" y1="332.25" x2="920.00" y2="302.55" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="915.00" y1="332.25" x2="925.00" y2="332.25" stroke="#1f77b4" stroke-width="1.4" />
+<line x1="915.00" y1="302.55" x2="925.00" y2="302.55" stroke="#1f77b4" stroke-width="1.4" />
+<circle cx="920.00" cy="317.94" r="5.50" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<polyline points="107.00,260.95 380.33,258.14 653.67,257.67 927.00,268.04" fill="none" stroke="#d95f02" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+<line x1="107.00" y1="280.05" x2="107.00" y2="227.40" stroke="#d95f02" stroke-width="1.4" />
+<line x1="102.00" y1="280.05" x2="112.00" y2="280.05" stroke="#d95f02" stroke-width="1.4" />
+<line x1="102.00" y1="227.40" x2="112.00" y2="227.40" stroke="#d95f02" stroke-width="1.4" />
+<circle cx="107.00" cy="260.95" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<line x1="380.33" y1="274.65" x2="380.33" y2="224.25" stroke="#d95f02" stroke-width="1.4" />
+<line x1="375.33" y1="274.65" x2="385.33" y2="274.65" stroke="#d95f02" stroke-width="1.4" />
+<line x1="375.33" y1="224.25" x2="385.33" y2="224.25" stroke="#d95f02" stroke-width="1.4" />
+<circle cx="380.33" cy="258.14" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<line x1="653.67" y1="276.00" x2="653.67" y2="222.90" stroke="#d95f02" stroke-width="1.4" />
+<line x1="648.67" y1="276.00" x2="658.67" y2="276.00" stroke="#d95f02" stroke-width="1.4" />
+<line x1="648.67" y1="222.90" x2="658.67" y2="222.90" stroke="#d95f02" stroke-width="1.4" />
+<circle cx="653.67" cy="257.67" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<line x1="927.00" y1="289.95" x2="927.00" y2="233.70" stroke="#d95f02" stroke-width="1.4" />
+<line x1="922.00" y1="289.95" x2="932.00" y2="289.95" stroke="#d95f02" stroke-width="1.4" />
+<line x1="922.00" y1="233.70" x2="932.00" y2="233.70" stroke="#d95f02" stroke-width="1.4" />
+<circle cx="927.00" cy="268.04" r="5.50" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<line x1="945.00" y1="141.00" x2="973.00" y2="141.00" stroke="#666666" stroke-width="3" stroke-dasharray="5 4" />
+<circle cx="959.00" cy="141.00" r="4.00" fill="#666666" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="145.00" text-anchor="start" class="legend">TP2 MBS2 original pilots</text>
+<line x1="945.00" y1="161.00" x2="973.00" y2="161.00" stroke="#1f77b4" stroke-width="3" />
+<circle cx="959.00" cy="161.00" r="4.00" fill="#1f77b4" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="165.00" text-anchor="start" class="legend">TP2 MBS2 150-it confirmations</text>
+<line x1="945.00" y1="181.00" x2="973.00" y2="181.00" stroke="#d95f02" stroke-width="3" />
+<circle cx="959.00" cy="181.00" r="4.00" fill="#d95f02" stroke="white" stroke-width="1.5" />
+<text x="983.00" y="185.00" text-anchor="start" class="legend">TP2 MBS3 best available</text>
+<text x="100.00" y="646.00" text-anchor="start" class="note">Error bars show p10-p90 over steady iterations. MBS3 prefers 150-it confirmations when present, otherwise 75-it probes.</text>
+</svg>
