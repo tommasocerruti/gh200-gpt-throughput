@@ -1,22 +1,25 @@
-# Tracker
+# Challenge 2 Tracker
 
-This directory is a lightweight record of our project work.
+This directory keeps the Challenge 2 throughput campaign artifacts.
 
-- `tommaso.md`, `jonathan.md`, `dragos.md`: personal work diaries
-- `week0/` ... `week7/`: week-specific files such as proposals, notes, experiments, plots, and results
+## Kept Artifacts
 
-## Timeline
+- `week0/challenge2-proposal.md` and `.pdf`: original proposal.
+- `week1/challenge_2/`: first throughput sanity run.
+- `week2/challenge_2/`: early 8B fit and memory matrix.
+- `week5/challenge_2/`: attention-backend probes.
+- `week6/challenge_2/`: single-node throughput search, data-loader stabilization, and TP4 reference confirmations.
+- `week7/challenge_2/`: final multi-node scaling launcher, summaries, logs, and figures.
 
-- **Week 0**: 6–12 Apr 
-- **Week 1**: 13–19 Apr 
-- **Week 2**: 20–26 Apr 
-- **Week 3**: 27 Apr–3 May 
-- **Week 4**: 4–10 May 
-- **Week 5**: 11–17 May 
-- **Week 6**: 18–24 May 
-- **Week 7**: 25–29 May 
+Unrelated course directories and personal diary files were removed to keep this repository focused on Challenge 2.
 
-## Deadlines
+## Main Entry Point
 
-- **Project Proposal** — Tuesday, 14 April 2026, 23:55
-- **Project Submission** — Friday, 29 May 2026, 23:55
+Use `week7/challenge_2` for final reproduction:
+
+```bash
+cd tracker/week7/challenge_2
+./make_week7_figures.sh
+```
+
+See the repository root [`README.md`](../README.md) for the final recipe and reproduction commands.

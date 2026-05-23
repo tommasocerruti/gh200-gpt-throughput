@@ -2,17 +2,7 @@
 
 *Gipfelsturm* (German: "summit attempt"), a race to *peak performance*. Inspired by nanoGPT/nanochat which are educational single-node setups, Gipfelsturm focuses on distributed LLM training on production-grade infrastructure. We use [Megatron-LM](https://github.com/NVIDIA/Megatron-LM), the de facto industry standard for distributed LLM training, running on the [CSCS Alps supercomputer](https://arxiv.org/abs/2507.02404) with [GH200 compute nodes connected via Slingshot-11](https://arxiv.org/abs/2408.11556).
 
-There are two dimensions on which you can improve. Your team should focus on at least one.
-
-### Challenge 1: improve loss or compare with alternative method given fixed time
-
-Compute the empirical throughput of your model and batch size. Then compute the number of tokens you can process in theory in a 30 min, 1 hour, and 2 hour time window. This defines the number of steps your model/batch size combination should be trained. Model size, learning rate, schedule, batch size, and training recipe are all your choice. The only constraint is the clock on the wall. Aim for lowest eval loss.
-
-| Theoretical wall-clock time | GPU-hours (at 32 GPUs) | Natural Model Scale |
-|-----------------------------|------------------------|---------------------|
-| 30 min | 16 | 125m – 3b |
-| 1 hour | 32 | 3b – 8b |
-| 2 hours | 64 | 8b+ |
+This copy is kept for the throughput challenge infrastructure: Megatron-LM setup, data conversion, Slurm configuration, and patch application.
 
 ### Challenge 2: maximum throughput
 

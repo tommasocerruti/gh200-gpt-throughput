@@ -1,1 +1,6 @@
 tommaso-local/
+
+# Local/editor artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
